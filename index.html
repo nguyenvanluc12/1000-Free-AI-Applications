@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1000 Free AI Applications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .category-content { display: none; }
+        .category-content.active { display: block; }
+        .tool-card { transition: all 0.3s ease; }
+        .tool-card:hover { transform: translateY(-5px); box-shadow: 0 6px 24px rgba(0,0,0,0.15); }
+        .pagination-button { transition: all 0.2s ease; }
+        .pagination-button:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-100 via-blue-100 to-pink-100 font-sans min-h-screen">
+    <div class="container mx-auto p-6">
+        <h1 class="text-5xl font-extrabold text-center mb-6 text-indigo-900 drop-shadow-lg">1000 Free AI Applications</h1>
+        <p class="text-center text-gray-800 mb-8 text-lg max-w-2xl mx-auto">Explore a vibrant collection of free AI tools, split across pages and organized by colorful categories. Use the search bar or pagination to navigate!</p>
+        
+        <input id="searchInput" type="text" placeholder="Search for AI tools by name or description..." class="w-full max-w-lg mx-auto block p-4 mb-12 border border-indigo-400 rounded-full shadow-lg focus:outline-none focus:border-indigo-600 text-center text-gray-800 bg-white/80">
+
+        <div id="categories" class="space-y-6">
+            <!-- Categories will be dynamically inserted here -->
+        </div>
+
+        <div id="pagination" class="flex justify-center mt-8 space-x-2">
+            <!-- Pagination buttons will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const toolsPerPage = 50;
+        let currentPage = 1;
+        let filteredTools = [];
+
+        const aiTools = [
+            {
+                category: "Nhóm Học tập (Learning/Study AI)",
+                color: "bg-teal-600 hover:bg-teal-700",
+                tools:[
+  { "name": "ChatGPT", "description": "Conversational AI for answering questions and content creation.", "link": "https://chat.openai.com", "logo": "https://upload.wikimedia.org/wikipedia/commons/1/13/ChatGPT-Logo.png" },
+  { "name": "Grok", "description": "xAI's AI assistant for real-time insights.", "link": "https://grok.com", "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Grok_logo.png" },
+  { "name": "Google Gemini", "description": "Google's AI chatbot for search and creative tasks.", "link": "https://gemini.google.com", "logo": "https://www.gstatic.com/images/branding/product/1x/gemini_48dp.png" },
+  { "name": "Perplexity AI", "description": "AI-powered search engine for real-time answers.", "link": "https://perplexity.ai", "logo": "https://perplexity.ai/favicon.ico" },
+  { "name": "Le Chat (Mistral AI)", "description": "AI chatbot for efficient task assistance.", "link": "https://mistral.ai", "logo": "https://mistral.ai/logo.png" },
+  { "name": "Claude", "description": "Conversational AI by Anthropic for safe responses.", "link": "https://claude.ai", "logo": "https://claude.ai/logo.png" },
+  { "name": "Swift", "description": "Open-source voice assistant for speech recognition.", "link": "https://bestfreeaiwebsites.com/swift/", "logo": "https://placehold.co/100x100?text=Swift" },
+  { "name": "LearChat", "description": "Interactive AI platform for unique AI personalities.", "link": "https://bestfreeaiwebsites.com/learchat/", "logo": "https://placehold.co/100x100?text=LearChat" },
+  { "name": "Character.ai", "description": "AI-driven storytelling and interaction.", "link": "https://character.ai", "logo": "https://character.ai/favicon.ico" },
+  { "name": "YouChat", "description": "AI search and chat assistant for quick answers.", "link": "https://you.com", "logo": "https://you.com/favicon.ico" },
+  { "name": "Sana Agents", "description": "AI agents for task automation.", "link": "https://sana.ai", "logo": "https://sana.ai/favicon.ico" },
+  { "name": "Poe", "description": "Platform to interact with multiple AI models.", "link": "https://poe.com", "logo": "https://poe.com/favicon.ico" },
+  { "name": "xAI API (Grok)", "description": "API access to Grok for custom integrations.", "link": "https://x.ai/api", "logo": "https://placehold.co/100x100?text=xAI+API" },
+  { "name": "Bing AI", "description": "Microsoft's AI-powered search and chat.", "link": "https://bing.com/chat", "logo": "https://www.bing.com/sa/simg/favicon-2x.ico" },
+  { "name": "Meta AI", "description": "AI assistant for Facebook and WhatsApp.", "link": "https://meta.ai", "logo": "https://meta.ai/favicon.ico" },
+  { "name": "Pi by Inflection", "description": "Personal AI for emotional conversations.", "link": "https://pi.ai", "logo": "https://pi.ai/favicon.ico" },
+  { "name": "HuggingChat", "description": "Open-source AI chat based on Hugging Face models.", "link": "https://huggingface.co/chat", "logo": "https://huggingface.co/favicon.ico" },
+  { "name": "Cohere AI", "description": "AI for text generation and classification.", "link": "https://cohere.ai", "logo": "https://cohere.ai/favicon.ico" },
+  { "name": "OpenAssistant", "description": "Open-source conversational AI platform.", "link": "https://open-assistant.io", "logo": "https://open-assistant.io/favicon.ico" },
+  { "name": "Claude 2", "description": "Advanced version of Anthropic's Claude chatbot.", "link": "https://claude.ai", "logo": "https://claude.ai/favicon.ico" },
+  { "name": "DeepL Write", "description": "AI-powered writing assistant for translations.", "link": "https://www.deepl.com/write", "logo": "https://www.deepl.com/favicon.ico" },
+  { "name": "Jasper AI", "description": "AI content generation for marketing and writing.", "link": "https://www.jasper.ai", "logo": "https://www.jasper.ai/favicon.ico" },
+  { "name": "Copy.ai", "description": "AI writing assistant for blogs and emails.", "link": "https://www.copy.ai", "logo": "https://www.copy.ai/favicon.ico" },
+  { "name": "Writesonic", "description": "AI text generation for creative and business needs.", "link": "https://writesonic.com", "logo": "https://writesonic.com/favicon.ico" },
+  { "name": "Notion AI", "description": "AI-assisted note-taking and productivity.", "link": "https://notion.so", "logo": "https://notion.so/images/favicon.ico" },
+  { "name": "Replika", "description": "AI companion for chatting and mental wellness.", "link": "https://replika.ai", "logo": "https://replika.ai/favicon.ico" },
+  { "name": "Perplexity Pro", "description": "Enhanced AI search assistant with advanced context.", "link": "https://perplexity.ai", "logo": "https://perplexity.ai/favicon.ico" },
+  { "name": "OpenAI API", "description": "API access to OpenAI's GPT models.", "link": "https://platform.openai.com", "logo": "https://platform.openai.com/favicon.ico" },
+  { "name": "Tome", "description": "AI storytelling and presentation platform.", "link": "https://tome.app", "logo": "https://tome.app/favicon.ico" },
+  { "name": "Fireflies AI", "description": "AI meeting assistant for transcription and notes.", "link": "https://fireflies.ai", "logo": "https://fireflies.ai/favicon.ico" },
+  { "name": "Scribe AI", "description": "Automatic documentation and guides with AI.", "link": "https://scribehow.com", "logo": "https://scribehow.com/favicon.ico" },
+  { "name": "Surfer AI", "description": "Content optimization and SEO with AI.", "link": "https://surferseo.com/ai", "logo": "https://surferseo.com/favicon.ico" },
+  { "name": "AI Dungeon", "description": "Interactive AI storytelling and game adventures.", "link": "https://play.aidungeon.io", "logo": "https://play.aidungeon.io/favicon.ico" },
+  { "name": "Murph AI", "description": "AI voice generator for podcasts and videos.", "link": "https://www.murph.ai", "logo": "https://www.murph.ai/favicon.ico" },
+  { "name": "Runway ML", "description": "AI video and image generation platform.", "link": "https://runwayml.com", "logo": "https://runwayml.com/favicon.ico" },
+  { "name": "Luma AI", "description": "AI 3D content creation from images.", "link": "https://luma.ai", "logo": "https://luma.ai/favicon.ico" },
+  { "name": "Playground AI", "description": "AI image and text generation playground.", "link": "https://playgroundai.com", "logo": "https://playgroundai.com/favicon.ico" },
+  { "name": "Cleanup.pictures", "description": "AI tool for removing objects from images.", "link": "https://cleanup.pictures", "logo": "https://cleanup.pictures/favicon.ico" },
+  { "name": "Synthesia", "description": "AI video generation with avatars and voices.", "link": "https://www.synthesia.io", "logo": "https://www.synthesia.io/favicon.ico" },
+  { "name": "Descript", "description": "AI audio/video editing and transcription.", "link": "https://www.descript.com", "logo": "https://www.descript.com/favicon.ico" },
+  { "name": "Veed.io", "description": "AI video editing online platform.", "link": "https://www.veed.io", "logo": "https://www.veed.io/favicon.ico" },
+  { "name": "CopyMonkey", "description": "AI for creating Amazon listings and copy.", "link": "https://copymonkey.ai", "logo": "https://copymonkey.ai/favicon.ico" },
+  { "name": "Lumen5", "description": "AI video creation from articles.", "link": "https://lumen5.com", "logo": "https://lumen5.com/favicon.ico" },
+  { "name": "AISEO", "description": "AI content generator and SEO assistant.", "link": "https://aiseo.ai", "logo": "https://aiseo.ai/favicon.ico" },
+  { "name": "CopySmith", "description": "AI content creation for marketing and ecommerce.", "link": "https://copysmith.ai", "logo": "https://copysmith.ai/favicon.ico" },
+  { "name": "Rephrase.ai", "description": "AI video personalization platform.", "link": "https://www.rephrase.ai", "logo": "https://www.rephrase.ai/favicon.ico" },
+  { "name": "Kuki AI", "description": "Conversational AI chatbot for fun interactions.", "link": "https://kuki.ai", "logo": "https://kuki.ai/favicon.ico" },
+  { "name": "AI Roguelite", "description": "AI-powered game storytelling engine.", "link": "https://airoguelite.com", "logo": "https://airoguelite.com/favicon.ico" },
+  { "name": "RunPod AI", "description": "Cloud GPU platform for AI model deployment.", "link": "https://www.runpod.io", "logo": "https://www.runpod.io/favicon.ico" },
+  { "name": "InferKit", "description": "Text generation AI for creative writing.", "link": "https://inferkit.com", "logo": "https://inferkit.com/favicon.ico" }
+]
+
+            },
+             {
+                category: "Nhóm Sáng tạo AI (Creative AI)",
+                color: "bg-blue-600 hover:bg-blue-700",
+                tools: [
+    {
+        "name": "MidJourney",
+        "description": "Tạo hình ảnh nghệ thuật từ mô tả văn bản",
+        "link": "https://www.midjourney.com",
+        "logo": "https://www.midjourney.com/favicon.ico"
+    },
+    {
+        "name": "DALL·E",
+        "description": "Tạo hình ảnh từ văn bản, AI nâng cao",
+        "link": "https://openai.com/dall-e",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Canva AI",
+        "description": "Thiết kế banner, poster, social media AI",
+        "link": "https://canva.com",
+        "logo": "https://www.canva.com/favicon.ico"
+    },
+    {
+        "name": "Runway ML",
+        "description": "Chỉnh sửa video, tạo hiệu ứng AI",
+        "link": "https://runwayml.com",
+        "logo": "https://runwayml.com/favicon.ico"
+    },
+    {
+        "name": "Copy.ai",
+        "description": "Viết nội dung marketing, bài blog AI",
+        "link": "https://copy.ai",
+        "logo": "https://copy.ai/favicon.ico"
+    },
+    {
+        "name": "Jasper AI",
+        "description": "Viết content, quảng cáo, blog AI",
+        "link": "https://jasper.ai",
+        "logo": "https://jasper.ai/favicon.ico"
+    },
+    {
+        "name": "Fotor AI",
+        "description": "Chỉnh sửa ảnh, tạo hình AI",
+        "link": "https://fotor.com",
+        "logo": "https://www.fotor.com/favicon.ico"
+    },
+    {
+        "name": "Lensa AI",
+        "description": "Chỉnh sửa ảnh, tạo avatar AI",
+        "link": "https://lensa.ai",
+        "logo": "https://lensa.ai/favicon.ico"
+    },
+    {
+        "name": "Deep Dream Generator",
+        "description": "Tạo ảnh nghệ thuật độc đáo bằng AI",
+        "link": "https://deepdreamgenerator.com",
+        "logo": "https://deepdreamgenerator.com/favicon.ico"
+    },
+    {
+        "name": "Artbreeder",
+        "description": "Tạo và biến đổi ảnh chân dung, AI",
+        "link": "https://artbreeder.com",
+        "logo": "https://artbreeder.com/favicon.ico"
+    },
+    {
+        "name": "Soundraw",
+        "description": "Sáng tác nhạc AI theo phong cách mong muốn",
+        "link": "https://soundraw.io",
+        "logo": "https://soundraw.io/favicon.ico"
+    },
+    {
+        "name": "AIVA",
+        "description": "AI sáng tác nhạc nền, phim, game",
+        "link": "https://aiva.ai",
+        "logo": "https://aiva.ai/favicon.ico"
+    },
+    {
+        "name": "Beatoven.ai",
+        "description": "Tạo nhạc nền cho video, podcast AI",
+        "link": "https://beatoven.ai",
+        "logo": "https://beatoven.ai/favicon.ico"
+    },
+    {
+        "name": "Murf AI",
+        "description": "Tạo giọng nói AI cho video, audiobook",
+        "link": "https://murf.ai",
+        "logo": "https://murf.ai/favicon.ico"
+    },
+    {
+        "name": "Synthesia",
+        "description": "Tạo video AI từ văn bản, nhân vật ảo",
+        "link": "https://synthesia.io",
+        "logo": "https://synthesia.io/favicon.ico"
+    },
+    {
+        "name": "Reface",
+        "description": "Hoán đổi khuôn mặt trong video, ảnh AI",
+        "link": "https://reface.app",
+        "logo": "https://reface.app/favicon.ico"
+    },
+    {
+        "name": "Deep Nostalgia",
+        "description": "Phục chế và tạo chuyển động khuôn mặt AI",
+        "link": "https://www.myheritage.com/deep-nostalgia",
+        "logo": "https://www.myheritage.com/favicon.ico"
+    },
+    {
+        "name": "RunDiffusion",
+        "description": "Tạo ảnh nghệ thuật từ AI mở nguồn",
+        "link": "https://rundiffusion.com",
+        "logo": "https://rundiffusion.com/favicon.ico"
+    },
+    {
+        "name": "ClipDrop",
+        "description": "Tách nền, chèn vật thể vào ảnh AI",
+        "link": "https://clipdrop.co",
+        "logo": "https://clipdrop.co/favicon.ico"
+    },
+    {
+        "name": "Remove.bg",
+        "description": "Tách nền ảnh AI tự động",
+        "link": "https://remove.bg",
+        "logo": "https://remove.bg/favicon.ico"
+    },
+    {
+        "name": "D-ID",
+        "description": "Tạo video từ ảnh, AI chuyển giọng và chuyển động",
+        "link": "https://www.d-id.com",
+        "logo": "https://www.d-id.com/favicon.ico"
+    },
+    {
+        "name": "Kaiber",
+        "description": "Tạo video từ hình ảnh và nhạc AI",
+        "link": "https://kaiber.ai",
+        "logo": "https://kaiber.ai/favicon.ico"
+    },
+    {
+        "name": "InVideo",
+        "description": "Tạo video online, AI hỗ trợ kịch bản",
+        "link": "https://invideo.io",
+        "logo": "https://invideo.io/favicon.ico"
+    },
+    {
+        "name": "Pictory",
+        "description": "Tạo video từ văn bản, AI tự động cắt ghép",
+        "link": "https://pictory.ai",
+        "logo": "https://pictory.ai/favicon.ico"
+    },
+    {
+        "name": "Runway Gen-2",
+        "description": "Tạo video AI thế hệ mới",
+        "link": "https://runwayml.com/gen-2",
+        "logo": "https://runwayml.com/favicon.ico"
+    },
+    {
+        "name": "NightCafe Studio",
+        "description": "Tạo nghệ thuật AI từ văn bản",
+        "link": "https://creator.nightcafe.studio",
+        "logo": "https://creator.nightcafe.studio/favicon.ico"
+    },
+    {
+        "name": "Wonder AI",
+        "description": "Tạo tranh, poster, concept art AI",
+        "link": "https://wonder.ai",
+        "logo": "https://wonder.ai/favicon.ico"
+    },
+    {
+        "name": "Designs.ai",
+        "description": "Thiết kế logo, video, banner AI",
+        "link": "https://designs.ai",
+        "logo": "https://designs.ai/favicon.ico"
+    },
+    {
+        "name": "Pixray",
+        "description": "Tạo ảnh AI từ mô tả, kết hợp nghệ thuật",
+        "link": "https://pixray.gob.io",
+        "logo": "https://pixray.gob.io/favicon.ico"
+    },
+    {
+        "name": "PaintsChainer",
+        "description": "Tô màu ảnh, tranh AI tự động",
+        "link": "https://paintschainer.preferred.tech",
+        "logo": "https://paintschainer.preferred.tech/favicon.ico"
+    },
+    {
+        "name": "Let's Enhance",
+        "description": "Nâng cấp độ phân giải ảnh AI",
+        "link": "https://letsenhance.io",
+        "logo": "https://letsenhance.io/favicon.ico"
+    },
+    {
+        "name": "Bigjpg",
+        "description": "Nâng ảnh AI không mất chi tiết",
+        "link": "https://bigjpg.com",
+        "logo": "https://bigjpg.com/favicon.ico"
+    },
+    {
+        "name": "Figma AI",
+        "description": "Thiết kế UI/UX, AI hỗ trợ sáng tạo",
+        "link": "https://figma.com",
+        "logo": "https://figma.com/favicon.ico"
+    },
+    {
+        "name": "Scenario",
+        "description": "Tạo nhân vật, assets cho game AI",
+        "link": "https://scenario.gg",
+        "logo": "https://scenario.gg/favicon.ico"
+    },
+    {
+        "name": "Kaedim3D",
+        "description": "Biến 2D thành 3D AI",
+        "link": "https://kaedim3d.com",
+        "logo": "https://kaedim3d.com/favicon.ico"
+    },
+    {
+        "name": "LALAL.AI",
+        "description": "Tách nhạc, vocal, instrument AI",
+        "link": "https://lalal.ai",
+        "logo": "https://lalal.ai/favicon.ico"
+    },
+    {
+        "name": "Moises.ai",
+        "description": "Tách nhạc, remix nhạc bằng AI",
+        "link": "https://moises.ai",
+        "logo": "https://moises.ai/favicon.ico"
+    },
+    {
+        "name": "Voice.ai",
+        "description": "Tạo giọng nói nhân vật AI",
+        "link": "https://voice.ai",
+        "logo": "https://voice.ai/favicon.ico"
+    },
+    {
+        "name": "Podcastle",
+        "description": "Tạo, chỉnh sửa podcast AI",
+        "link": "https://podcastle.ai",
+        "logo": "https://podcastle.ai/favicon.ico"
+    },
+    {
+        "name": "Cleanvoice AI",
+        "description": "Loại bỏ tạp âm, chỉnh giọng AI",
+        "link": "https://cleanvoice.ai",
+        "logo": "https://cleanvoice.ai/favicon.ico"
+    },
+    {
+        "name": "Kaiber.ai",
+        "description": "Video AI từ văn bản, hiệu ứng phong phú",
+        "link": "https://kaiber.ai",
+        "logo": "https://kaiber.ai/favicon.ico"
+    },
+    {
+        "name": "DeepArt",
+        "description": "Tạo tranh nghệ thuật từ ảnh AI",
+        "link": "https://deepart.io",
+        "logo": "https://deepart.io/favicon.ico"
+    },
+    {
+        "name": "ToonMe",
+        "description": "Biến ảnh thành nhân vật hoạt hình AI",
+        "link": "https://toonme.com",
+        "logo": "https://toonme.com/favicon.ico"
+    },
+    {
+        "name": "FaceApp",
+        "description": "Chỉnh sửa khuôn mặt AI, đổi tuổi, kiểu tóc",
+        "link": "https://faceapp.com",
+        "logo": "https://faceapp.com/favicon.ico"
+    },
+    {
+        "name": "Movio",
+        "description": "Tạo video AI từ nhân vật ảo",
+        "link": "https://movio.la",
+        "logo": "https://movio.la/favicon.ico"
+    },
+    {
+        "name": "Opus AI",
+        "description": "Viết nhạc, tạo âm thanh AI",
+        "link": "https://opus.ai",
+        "logo": "https://opus.ai/favicon.ico"
+    },
+    {
+        "name": "Charisma.ai",
+        "description": "Tạo nhân vật AI tương tác cho game",
+        "link": "https://charisma.ai",
+        "logo": "https://charisma.ai/favicon.ico"
+    },
+    {
+        "name": "Paint AI",
+        "description": "Vẽ tranh nghệ thuật AI",
+        "link": "https://paint.ai",
+        "logo": "https://paint.ai/favicon.ico"
+    },
+    {
+        "name": "This Person Does Not Exist",
+        "description": "Tạo khuôn mặt người AI giả",
+        "link": "https://thispersondoesnotexist.com",
+        "logo": "https://thispersondoesnotexist.com/favicon.ico"
+    },
+    {
+        "name": "Text-to-Picture",
+        "description": "Chuyển văn bản thành hình ảnh AI",
+        "link": "https://text-to-picture.com",
+        "logo": "https://text-to-picture.com/favicon.ico"
+    }
+]
+            },
+             {
+                category: "Nhóm Công việc AI (Productivity/Work AI)",
+                color: "bg-green-600 hover:bg-green-700",
+                tools: [
+    {
+        "name": "Notion AI",
+        "description": "Ghi chú, quản lý dự án, tóm tắt nội dung AI",
+        "link": "https://notion.so",
+        "logo": "https://www.notion.so/images/favicon.ico"
+    },
+    {
+        "name": "Slack GPT",
+        "description": "Trợ lý AI trong chat nhóm, tự động trả lời",
+        "link": "https://slack.com",
+        "logo": "https://slack.com/favicon.ico"
+    },
+    {
+        "name": "Trello AI",
+        "description": "Quản lý dự án, AI gợi ý ưu tiên công việc",
+        "link": "https://trello.com",
+        "logo": "https://trello.com/favicon.ico"
+    },
+    {
+        "name": "ClickUp AI",
+        "description": "Quản lý dự án, lập kế hoạch, AI hỗ trợ",
+        "link": "https://clickup.com",
+        "logo": "https://clickup.com/favicon.ico"
+    },
+    {
+        "name": "Microsoft Copilot",
+        "description": "Trợ lý AI trong Word, Excel, PowerPoint",
+        "link": "https://microsoft.com",
+        "logo": "https://www.microsoft.com/favicon.ico"
+    },
+    {
+        "name": "Zapier",
+        "description": "Tự động hóa công việc giữa ứng dụng",
+        "link": "https://zapier.com",
+        "logo": "https://zapier.com/favicon.ico"
+    },
+    {
+        "name": "IFTTT",
+        "description": "Kết nối và tự động hóa ứng dụng AI",
+        "link": "https://ifttt.com",
+        "logo": "https://ifttt.com/favicon.ico"
+    },
+    {
+        "name": "Grammarly Business",
+        "description": "Kiểm tra chính tả, ngữ pháp, tone email AI",
+        "link": "https://grammarly.com/business",
+        "logo": "https://www.grammarly.com/favicon.ico"
+    },
+    {
+        "name": "Jasper AI",
+        "description": "Viết nội dung marketing, bài blog, email AI",
+        "link": "https://jasper.ai",
+        "logo": "https://jasper.ai/favicon.ico"
+    },
+    {
+        "name": "Copy.ai",
+        "description": "Tạo nội dung nhanh, email, social media AI",
+        "link": "https://copy.ai",
+        "logo": "https://copy.ai/favicon.ico"
+    },
+    {
+        "name": "Otter.ai",
+        "description": "Ghi âm cuộc họp, chuyển giọng nói thành văn bản",
+        "link": "https://otter.ai",
+        "logo": "https://otter.ai/favicon.ico"
+    },
+    {
+        "name": "Fireflies.ai",
+        "description": "Ghi âm, tóm tắt và phân tích cuộc họp AI",
+        "link": "https://fireflies.ai",
+        "logo": "https://fireflies.ai/favicon.ico"
+    },
+    {
+        "name": "Fellow.app",
+        "description": "Quản lý cuộc họp, ghi chú và nhắc việc AI",
+        "link": "https://fellow.app",
+        "logo": "https://fellow.app/favicon.ico"
+    },
+    {
+        "name": "Superhuman",
+        "description": "Email AI, tăng tốc quản lý hộp thư",
+        "link": "https://superhuman.com",
+        "logo": "https://superhuman.com/favicon.ico"
+    },
+    {
+        "name": "SaneBox",
+        "description": "Sắp xếp email, AI lọc email quan trọng",
+        "link": "https://sanebox.com",
+        "logo": "https://sanebox.com/favicon.ico"
+    },
+    {
+        "name": "Calendly",
+        "description": "Lên lịch, AI gợi ý thời gian phù hợp",
+        "link": "https://calendly.com",
+        "logo": "https://calendly.com/favicon.ico"
+    },
+    {
+        "name": "Clockwise",
+        "description": "AI tối ưu lịch làm việc, lên lịch thông minh",
+        "link": "https://getclockwise.com",
+        "logo": "https://getclockwise.com/favicon.ico"
+    },
+    {
+        "name": "Monday.com",
+        "description": "Quản lý dự án, AI gợi ý workflow",
+        "link": "https://monday.com",
+        "logo": "https://monday.com/favicon.ico"
+    },
+    {
+        "name": "Asana",
+        "description": "Quản lý dự án, AI hỗ trợ lập kế hoạch",
+        "link": "https://asana.com",
+        "logo": "https://asana.com/favicon.ico"
+    },
+    {
+        "name": "Wrike",
+        "description": "Quản lý dự án, AI phân tích tiến độ",
+        "link": "https://wrike.com",
+        "logo": "https://wrike.com/favicon.ico"
+    },
+    {
+        "name": "Notion AI Templates",
+        "description": "Mẫu AI giúp tăng năng suất",
+        "link": "https://notion.so/templates",
+        "logo": "https://www.notion.so/images/favicon.ico"
+    },
+    {
+        "name": "Todoist",
+        "description": "Quản lý công việc, AI nhắc nhở & ưu tiên",
+        "link": "https://todoist.com",
+        "logo": "https://todoist.com/favicon.ico"
+    },
+    {
+        "name": "Any.do",
+        "description": "Quản lý công việc, lịch, AI nhắc nhở",
+        "link": "https://any.do",
+        "logo": "https://any.do/favicon.ico"
+    },
+    {
+        "name": "Brain.fm",
+        "description": "Tạo nhạc giúp tập trung làm việc AI",
+        "link": "https://brain.fm",
+        "logo": "https://brain.fm/favicon.ico"
+    },
+    {
+        "name": "Focus@Will",
+        "description": "Nhạc tập trung, AI cá nhân hóa",
+        "link": "https://focusatwill.com",
+        "logo": "https://focusatwill.com/favicon.ico"
+    },
+    {
+        "name": "GrammarlyGO",
+        "description": "Viết email, báo cáo, AI gợi ý nâng cao",
+        "link": "https://grammarly.com",
+        "logo": "https://www.grammarly.com/favicon.ico"
+    },
+    {
+        "name": "Wordtune",
+        "description": "Viết lại văn bản, cải thiện ngôn ngữ AI",
+        "link": "https://wordtune.com",
+        "logo": "https://wordtune.com/favicon.ico"
+    },
+    {
+        "name": "Writer AI",
+        "description": "Viết nội dung chuyên nghiệp, AI hỗ trợ",
+        "link": "https://writer.com",
+        "logo": "https://writer.com/favicon.ico"
+    },
+    {
+        "name": "Tactiq",
+        "description": "Ghi chú cuộc họp Google Meet AI",
+        "link": "https://tactiq.io",
+        "logo": "https://tactiq.io/favicon.ico"
+    },
+    {
+        "name": "Fathom",
+        "description": "Ghi âm, tóm tắt và highlight cuộc họp AI",
+        "link": "https://fathom.video",
+        "logo": "https://fathom.video/favicon.ico"
+    },
+    {
+        "name": "Grain",
+        "description": "Chia sẻ và tóm tắt cuộc họp AI",
+        "link": "https://grain.com",
+        "logo": "https://grain.com/favicon.ico"
+    },
+    {
+        "name": "Scribe",
+        "description": "Ghi lại quy trình làm việc, tạo hướng dẫn AI",
+        "link": "https://scribehow.com",
+        "logo": "https://scribehow.com/favicon.ico"
+    },
+    {
+        "name": "HyperWrite",
+        "description": "Viết email, bài viết, AI hỗ trợ sáng tạo",
+        "link": "https://hyperwrite.ai",
+        "logo": "https://hyperwrite.ai/favicon.ico"
+    },
+    {
+        "name": "Compose AI",
+        "description": "Viết email, tài liệu nhanh, AI hỗ trợ",
+        "link": "https://compose.ai",
+        "logo": "https://compose.ai/favicon.ico"
+    },
+    {
+        "name": "Chatsonic",
+        "description": "Chat GPT chuyên nghiệp, AI hỗ trợ công việc",
+        "link": "https://writesonic.com/chat",
+        "logo": "https://writesonic.com/favicon.ico"
+    },
+    {
+        "name": "Regie.ai",
+        "description": "Tạo nội dung marketing AI",
+        "link": "https://regie.ai",
+        "logo": "https://regie.ai/favicon.ico"
+    },
+    {
+        "name": "Quickchat AI",
+        "description": "Trợ lý AI trực tuyến, trả lời khách hàng",
+        "link": "https://quickchat.ai",
+        "logo": "https://quickchat.ai/favicon.ico"
+    },
+    {
+        "name": "Flowrite",
+        "description": "Viết email & tài liệu AI",
+        "link": "https://flowrite.com",
+        "logo": "https://flowrite.com/favicon.ico"
+    },
+    {
+        "name": "Hyperhuman",
+        "description": "Tạo nội dung video hướng dẫn AI",
+        "link": "https://hyperhuman.cc",
+        "logo": "https://hyperhuman.cc/favicon.ico"
+    },
+    {
+        "name": "Frase.io",
+        "description": "AI viết nội dung SEO, tóm tắt bài viết",
+        "link": "https://frase.io",
+        "logo": "https://frase.io/favicon.ico"
+    },
+    {
+        "name": "Scalenut",
+        "description": "Viết content, SEO AI",
+        "link": "https://scalenut.com",
+        "logo": "https://scalenut.com/favicon.ico"
+    },
+    {
+        "name": "Rytr",
+        "description": "Viết email, bài blog, AI gợi ý ý tưởng",
+        "link": "https://rytr.me",
+        "logo": "https://rytr.me/favicon.ico"
+    },
+    {
+        "name": "TextCortex",
+        "description": "Viết nội dung tự động, AI hỗ trợ",
+        "link": "https://textcortex.com",
+        "logo": "https://textcortex.com/favicon.ico"
+    },
+    {
+        "name": "Anyword",
+        "description": "Viết quảng cáo, marketing AI",
+        "link": "https://anyword.com",
+        "logo": "https://anyword.com/favicon.ico"
+    },
+    {
+        "name": "Outwrite",
+        "description": "Kiểm tra văn bản, viết lại, AI nâng cao",
+        "link": "https://outwrite.com",
+        "logo": "https://outwrite.com/favicon.ico"
+    },
+    {
+        "name": "Ink Editor",
+        "description": "Viết nội dung, AI hỗ trợ SEO",
+        "link": "https://inkforall.com",
+        "logo": "https://inkforall.com/favicon.ico"
+    },
+    {
+        "name": "Quillbot",
+        "description": "Paraphrase, tóm tắt, viết văn bản AI",
+        "link": "https://quillbot.com",
+        "logo": "https://quillbot.com/favicon.ico"
+    },
+    {
+        "name": "Simplified",
+        "description": "Thiết kế & marketing AI all-in-one",
+        "link": "https://simplified.com",
+        "logo": "https://simplified.com/favicon.ico"
+    }
+]
+            },
+             {
+                category: "Nhóm Giải trí AI (Entertainment AI)",
+                color: "bg-teal-600 hover:bg-teal-700",
+                tools: [
+    {
+        "name": "AI Dungeon",
+        "description": "Trò chơi nhập vai tương tác AI",
+        "link": "https://aidungeon.io",
+        "logo": "https://aidungeon.io/favicon.ico"
+    },
+    {
+        "name": "Replika",
+        "description": "Chat AI để tâm sự, giải trí",
+        "link": "https://replika.ai",
+        "logo": "https://replika.ai/favicon.ico"
+    },
+    {
+        "name": "Deep Fake Lab",
+        "description": "Tạo video giả mạo khuôn mặt AI",
+        "link": "https://deepfakelab.com",
+        "logo": "https://placehold.co/100x100?text=Deep+Fake+Lab"
+    },
+    {
+        "name": "Zmoji",
+        "description": "Tạo avatar hoạt hình AI",
+        "link": "https://zmoji.me",
+        "logo": "https://zmoji.me/favicon.ico"
+    },
+    {
+        "name": "Avatarify",
+        "description": "Tạo avatar AI, ứng dụng live video",
+        "link": "https://avatarify.ai",
+        "logo": "https://avatarify.ai/favicon.ico"
+    },
+    {
+        "name": "Metahuman",
+        "description": "Tạo nhân vật 3D siêu thực",
+        "link": "https://www.unrealengine.com/metahuman",
+        "logo": "https://www.unrealengine.com/favicon.ico"
+    },
+    {
+        "name": "FaceMagic",
+        "description": "Hoán đổi khuôn mặt AI cho video",
+        "link": "https://facemagic.ai",
+        "logo": "https://facemagic.ai/favicon.ico"
+    },
+    {
+        "name": "AI Portraits",
+        "description": "Biến ảnh thành chân dung nghệ thuật",
+        "link": "https://aiportraits.com",
+        "logo": "https://placehold.co/100x100?text=AI+Portraits"
+    },
+    {
+        "name": "GAN Paint Studio",
+        "description": "Tạo và chỉnh sửa ảnh AI",
+        "link": "https://ganpaint.io",
+        "logo": "https://placehold.co/100x100?text=GAN+Paint"
+    },
+    {
+        "name": "Deep Angel",
+        "description": "Xóa đối tượng trong ảnh AI",
+        "link": "https://deepangel.io",
+        "logo": "https://placehold.co/100x100?text=Deep+Angel"
+    },
+    {
+        "name": "Toonify",
+        "description": "Biến video và ảnh thành hoạt hình AI",
+        "link": "https://toonify.justinpinkney.com",
+        "logo": "https://placehold.co/100x100?text=Toonify"
+    },
+    {
+        "name": "AI Music Generator",
+        "description": "Tạo nhạc AI từ phong cách và thể loại",
+        "link": "https://aimusicgenerator.com",
+        "logo": "https://placehold.co/100x100?text=AI+Music"
+    },
+    {
+        "name": "MuseNet",
+        "description": "Sáng tác nhạc AI, nhiều nhạc cụ",
+        "link": "https://openai.com/research/musenet",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Magenta",
+        "description": "Dự án nhạc & nghệ thuật AI của Google",
+        "link": "https://magenta.tensorflow.org",
+        "logo": "https://magenta.tensorflow.org/favicon.ico"
+    },
+    {
+        "name": "Jukebox AI",
+        "description": "Tạo nhạc với giọng hát AI",
+        "link": "https://openai.com/research/jukebox",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Melobytes",
+        "description": "Tạo nhạc và video AI",
+        "link": "https://melobytes.com",
+        "logo": "https://melobytes.com/favicon.ico"
+    },
+    {
+        "name": "Voicemod",
+        "description": "Chỉnh giọng nói AI cho game, livestream",
+        "link": "https://www.voicemod.net",
+        "logo": "https://www.voicemod.net/favicon.ico"
+    }
+]
+            },
+             {
+                category: "Nhóm Y tế & Sức khỏe AI (Health & Medical AI)",
+                color: "bg-rose-600 hover:bg-rose-700",
+                tools: [
+    {
+        "name": "Ada Health",
+        "description": "Tư vấn triệu chứng, AI chẩn đoán sơ bộ",
+        "link": "https://ada.com",
+        "logo": "https://ada.com/favicon.ico"
+    },
+    {
+        "name": "Babylon Health",
+        "description": "Tư vấn bác sĩ trực tuyến, AI hỗ trợ",
+        "link": "https://www.babylonhealth.com",
+        "logo": "https://www.babylonhealth.com/favicon.ico"
+    },
+    {
+        "name": "Buoy Health",
+        "description": "Hướng dẫn triệu chứng AI",
+        "link": "https://www.buoyhealth.com",
+        "logo": "https://www.buoyhealth.com/favicon.ico"
+    },
+    {
+        "name": "Infermedica",
+        "description": "AI phân tích triệu chứng và gợi ý",
+        "link": "https://infermedica.com",
+        "logo": "https://infermedica.com/favicon.ico"
+    },
+    {
+        "name": "K Health",
+        "description": "Tư vấn sức khỏe, AI phân tích triệu chứng",
+        "link": "https://khealth.com",
+        "logo": "https://khealth.com/favicon.ico"
+    },
+    {
+        "name": "HealthTap",
+        "description": "Tư vấn bác sĩ trực tuyến AI",
+        "link": "https://www.healthtap.com",
+        "logo": "https://www.healthtap.com/favicon.ico"
+    },
+    {
+        "name": "Mediktor",
+        "description": "AI chẩn đoán triệu chứng",
+        "link": "https://mediktor.com",
+        "logo": "https://mediktor.com/favicon.ico"
+    },
+    {
+        "name": "Sensely",
+        "description": "Trợ lý sức khỏe AI với avatar 3D",
+        "link": "https://www.sensely.com",
+        "logo": "https://www.sensely.com/favicon.ico"
+    },
+    {
+        "name": "Gyant",
+        "description": "Chat AI hỗ trợ bệnh nhân",
+        "link": "https://www.gyant.com",
+        "logo": "https://www.gyant.com/favicon.ico"
+    },
+    {
+        "name": "Lark Health",
+        "description": "Theo dõi sức khỏe, AI nhắc nhở thói quen",
+        "link": "https://www.lark.com",
+        "logo": "https://www.lark.com/favicon.ico"
+    },
+    {
+        "name": "Caption Health",
+        "description": "AI hướng dẫn siêu âm, chuẩn đoán",
+        "link": "https://www.captionhealth.com",
+        "logo": "https://www.captionhealth.com/favicon.ico"
+    },
+    {
+        "name": "Freenome",
+        "description": "Phát hiện ung thư sớm AI",
+        "link": "https://www.freenome.com",
+        "logo": "https://www.freenome.com/favicon.ico"
+    },
+    {
+        "name": "Tempus",
+        "description": "AI phân tích dữ liệu ung thư",
+        "link": "https://www.tempus.com",
+        "logo": "https://www.tempus.com/favicon.ico"
+    },
+    {
+        "name": "Paige.ai",
+        "description": "AI phân tích bệnh phẩm, hỗ trợ bác sĩ",
+        "link": "https://www.paige.ai",
+        "logo": "https://www.paige.ai/favicon.ico"
+    },
+    {
+        "name": "HeartFlow",
+        "description": "Phân tích tim mạch AI",
+        "link": "https://www.heartflow.com",
+        "logo": "https://www.heartflow.com/favicon.ico"
+    },
+    {
+        "name": "Qventus",
+        "description": "AI tối ưu quy trình bệnh viện",
+        "link": "https://www.qventus.com",
+        "logo": "https://www.qventus.com/favicon.ico"
+    },
+    {
+        "name": "AiCure",
+        "description": "Theo dõi bệnh nhân dùng thuốc AI",
+        "link": "https://www.aicure.com",
+        "logo": "https://www.aicure.com/favicon.ico"
+    },
+    {
+        "name": "TytoCare",
+        "description": "Kiểm tra sức khỏe tại nhà, AI hỗ trợ",
+        "link": "https://www.tytocare.com",
+        "logo": "https://www.tytocare.com/favicon.ico"
+    },
+    {
+        "name": "SkinVision",
+        "description": "AI phát hiện ung thư da",
+        "link": "https://www.skinvision.com",
+        "logo": "https://www.skinvision.com/favicon.ico"
+    },
+    {
+        "name": "DermAI",
+        "description": "Chẩn đoán da liễu AI",
+        "link": "https://dermai.ai",
+        "logo": "https://placehold.co/100x100?text=DermAI"
+    },
+    {
+        "name": "Cardiogram",
+        "description": "Theo dõi tim mạch, AI phân tích dữ liệu",
+        "link": "https://cardiogram.com",
+        "logo": "https://cardiogram.com/favicon.ico"
+    },
+    {
+        "name": "AliveCor Kardia",
+        "description": "Máy đo tim, AI phân tích ECG",
+        "link": "https://alivecor.com",
+        "logo": "https://alivecor.com/favicon.ico"
+    },
+    {
+        "name": "HeartApp",
+        "description": "AI theo dõi nhịp tim và sức khỏe tim",
+        "link": "https://heartapp.io",
+        "logo": "https://placehold.co/100x100?text=HeartApp"
+    },
+    {
+        "name": "Nightingale",
+        "description": "AI quản lý dữ liệu bệnh nhân",
+        "link": "https://www.nightingalehealth.com",
+        "logo": "https://www.nightingalehealth.com/favicon.ico"
+    },
+    {
+        "name": "Olive AI",
+        "description": "AI tự động hóa quy trình y tế",
+        "link": "https://www.oliveai.com",
+        "logo": "https://www.oliveai.com/favicon.ico"
+    },
+    {
+        "name": "Doc.ai",
+        "description": "AI phân tích sức khỏe cá nhân",
+        "link": "https://doc.ai",
+        "logo": "https://placehold.co/100x100?text=Doc.ai"
+    },
+    {
+        "name": "Care Angel",
+        "description": "Trợ lý chăm sóc bệnh nhân AI",
+        "link": "https://careangel.com",
+        "logo": "https://careangel.com/favicon.ico"
+    },
+    {
+        "name": "Wellframe",
+        "description": "AI quản lý bệnh nhân từ xa",
+        "link": "https://www.wellframe.com",
+        "logo": "https://www.wellframe.com/favicon.ico"
+    },
+    {
+        "name": "CardiAI",
+        "description": "Phân tích dữ liệu tim mạch AI",
+        "link": "https://cardiai.com",
+        "logo": "https://cardiai.com/favicon.ico"
+    },
+    {
+        "name": "Biofourmis",
+        "description": "AI theo dõi bệnh nhân từ xa",
+        "link": "https://www.biofourmis.com",
+        "logo": "https://www.biofourmis.com/favicon.ico"
+    },
+    {
+        "name": "Kheiron Medical",
+        "description": "AI phân tích hình ảnh y tế",
+        "link": "https://www.kheironmed.com",
+        "logo": "https://www.kheironmed.com/favicon.ico"
+    }
+]
+            },
+             {
+                category: "Nhóm Marketing & Bán hàng AI (Marketing & Sales AI)",
+                color: "bg-gray-600 hover:bg-gray-700",
+                tools:[
+    {
+        "name": "AI Code Reviewer",
+        "description": "Phân tích code AI",
+        "link": "https://aicodereviewer.com",
+        "logo": "https://placehold.co/100x100?text=AI+Code+Reviewer"
+    },
+    {
+        "name": "CodeT5",
+        "description": "AI viết code, hỗ trợ nhiều ngôn ngữ",
+        "link": "https://huggingface.co/Salesforce/codet5-base",
+        "logo": "https://huggingface.co/favicon.ico"
+    },
+    {
+        "name": "LeetCode AI",
+        "description": "Giải thuật & luyện code AI",
+        "link": "https://leetcode.com",
+        "logo": "https://leetcode.com/favicon.ico"
+    },
+    {
+        "name": "CodeSignal AI",
+        "description": "Luyện tập lập trình, đánh giá kỹ năng AI",
+        "link": "https://codesignal.com",
+        "logo": "https://codesignal.com/favicon.ico"
+    },
+    {
+        "name": "HackerRank AI",
+        "description": "Học lập trình & đánh giá kỹ năng AI",
+        "link": "https://www.hackerrank.com",
+        "logo": "https://www.hackerrank.com/favicon.ico"
+    },
+    {
+        "name": "Codewars AI",
+        "description": "Luyện tập lập trình AI",
+        "link": "https://www.codewars.com",
+        "logo": "https://www.codewars.com/favicon.ico"
+    },
+    {
+        "name": "AlgoExpert",
+        "description": "Học thuật toán & coding interview AI",
+        "link": "https://www.algoexpert.io",
+        "logo": "https://www.algoexpert.io/favicon.ico"
+    },
+    {
+        "name": "CodeSandbox",
+        "description": "IDE online, AI hỗ trợ web dev",
+        "link": "https://codesandbox.com",
+        "logo": "https://codesandbox.com/favicon.ico"
+    },
+    {
+        "name": "Glitch",
+        "description": "Lập trình web & app online AI",
+        "link": "https://glitch.com",
+        "logo": "https://glitch.com/favicon.ico"
+    },
+    {
+        "name": "StackBlitz",
+        "description": "IDE online web app, AI hỗ trợ",
+        "link": "https://stackblitz.com",
+        "logo": "https://stackblitz.com/favicon.ico"
+    },
+    {
+        "name": "Visual Studio IntelliCode",
+        "description": "Gợi ý code AI",
+        "link": "https://visualstudio.microsoft.com",
+        "logo": "https://visualstudio.microsoft.com/favicon.ico"
+    },
+    {
+        "name": "JetBrains AI Assistant",
+        "description": "AI hỗ trợ code trong JetBrains IDE",
+        "link": "https://www.jetbrains.com",
+        "logo": "https://www.jetbrains.com/favicon.ico"
+    },
+    {
+        "name": "OpenAI Playground",
+        "description": "Thử nghiệm AI viết code & thuật toán",
+        "link": "https://platform.openai.com/playground",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "ChatGPT Code Interpreter",
+        "description": "Chạy, gợi ý code AI",
+        "link": "https://chat.openai.com",
+        "logo": "https://chat.openai.com/favicon.ico"
+    },
+    {
+        "name": "CodeGPT",
+        "description": "Trợ lý lập trình AI",
+        "link": "https://codegpt.co",
+        "logo": "https://codegpt.co/favicon.ico"
+    },
+    {
+        "name": "Eclipse AI Plugin",
+        "description": "Gợi ý code Java AI",
+        "link": "https://www.eclipse.org",
+        "logo": "https://www.eclipse.org/favicon.ico"
+    },
+    {
+        "name": "VS Code AI",
+        "description": "Plugin AI hỗ trợ code",
+        "link": "https://code.visualstudio.com",
+        "logo": "https://code.visualstudio.com/favicon.ico"
+    },
+    {
+        "name": "AutoCode",
+        "description": "Tạo code từ prompt AI",
+        "link": "https://autocode.com",
+        "logo": "https://autocode.com/favicon.ico"
+    },
+    {
+        "name": "DeepGen",
+        "description": "AI tạo code & script",
+        "link": "https://deepgen.ai",
+        "logo": "https://placehold.co/100x100?text=DeepGen"
+    },
+    {
+        "name": "CodeCraft",
+        "description": "Hỗ trợ lập trình & tạo script AI",
+        "link": "https://codecraft.ai",
+        "logo": "https://placehold.co/100x100?text=CodeCraft"
+    },
+    {
+        "name": "CodexHub",
+        "description": "Tạo code tự động AI",
+        "link": "https://codexhub.com",
+        "logo": "https://placehold.co/100x100?text=CodexHub"
+    },
+    {
+        "name": "AI Pair Programmer",
+        "description": "Lập trình cùng AI, gợi ý code",
+        "link": "https://aipairprogrammer.com",
+        "logo": "https://placehold.co/100x100?text=AI+Pair+Programmer"
+    },
+    {
+        "name": "CodiumAI",
+        "description": "Tạo test & code AI",
+        "link": "https://codium.ai",
+        "logo": "https://codium.ai/favicon.ico"
+    },
+    {
+        "name": "CodeGen",
+        "description": "Tạo code tự động AI",
+        "link": "https://www.salesforce.com/codegen",
+        "logo": "https://www.salesforce.com/favicon.ico"
+    },
+    {
+        "name": "NeuralCoder",
+        "description": "AI viết code nhiều ngôn ngữ",
+        "link": "https://neuralcoder.ai",
+        "logo": "https://placehold.co/100x100?text=NeuralCoder"
+    },
+    {
+        "name": "CodeWizard",
+        "description": "Hỗ trợ lập trình & gợi ý AI",
+        "link": "https://codewizard.ai",
+        "logo": "https://placehold.co/100x100?text=CodeWizard"
+    }
+]
+            },
+            {
+                category: "Nhóm Công nghệ & Lập trình AI (Tech & Programming AI)",
+                color: "bg-purple-600 hover:bg-purple-700",
+                tools:[
+    {
+        "name": "Mint",
+        "description": "Quản lý tài chính cá nhân, AI phân tích chi tiêu",
+        "link": "https://www.mint.com",
+        "logo": "https://www.mint.com/favicon.ico"
+    },
+    {
+        "name": "YNAB (You Need A Budget)",
+        "description": "Quản lý ngân sách cá nhân AI",
+        "link": "https://www.ynab.com",
+        "logo": "https://www.ynab.com/favicon.ico"
+    },
+    {
+        "name": "PocketGuard",
+        "description": "Kiểm soát chi tiêu AI",
+        "link": "https://pocketguard.com",
+        "logo": "https://pocketguard.com/favicon.ico"
+    },
+    {
+        "name": "Personal Capital",
+        "description": "Quản lý tài sản & đầu tư AI",
+        "link": "https://www.personalcapital.com",
+        "logo": "https://www.personalcapital.com/favicon.ico"
+    },
+    {
+        "name": "Tiller",
+        "description": "AI phân tích chi tiêu & ngân sách",
+        "link": "https://www.tillerhq.com",
+        "logo": "https://www.tillerhq.com/favicon.ico"
+    },
+    {
+        "name": "Cleo",
+        "description": "Chatbot quản lý tài chính AI",
+        "link": "https://meetcleo.com",
+        "logo": "https://meetcleo.com/favicon.ico"
+    },
+    {
+        "name": "Emma",
+        "description": "Ứng dụng quản lý chi tiêu & tài chính AI",
+        "link": "https://emma-app.com",
+        "logo": "https://emma-app.com/favicon.ico"
+    },
+    {
+        "name": "Albert",
+        "description": "Tư vấn tài chính & tiết kiệm AI",
+        "link": "https://www.albert.com",
+        "logo": "https://www.albert.com/favicon.ico"
+    },
+    {
+        "name": "Wealthfront",
+        "description": "Robo-advisor đầu tư AI",
+        "link": "https://www.wealthfront.com",
+        "logo": "https://www.wealthfront.com/favicon.ico"
+    },
+    {
+        "name": "Betterment",
+        "description": "Robo-advisor đầu tư AI",
+        "link": "https://www.betterment.com",
+        "logo": "https://www.betterment.com/favicon.ico"
+    },
+    {
+        "name": "M1 Finance",
+        "description": "Quản lý đầu tư & portfolio AI",
+        "link": "https://www.m1finance.com",
+        "logo": "https://www.m1finance.com/favicon.ico"
+    },
+    {
+        "name": "Acorns",
+        "description": "Tự động đầu tư AI",
+        "link": "https://www.acorns.com",
+        "logo": "https://www.acorns.com/favicon.ico"
+    },
+    {
+        "name": "Robinhood",
+        "description": "Giao dịch chứng khoán & AI gợi ý",
+        "link": "https://www.robinhood.com",
+        "logo": "https://www.robinhood.com/favicon.ico"
+    },
+    {
+        "name": "Stash",
+        "description": "Đầu tư & học đầu tư AI",
+        "link": "https://www.stash.com",
+        "logo": "https://www.stash.com/favicon.ico"
+    },
+    {
+        "name": "eToro",
+        "description": "Giao dịch & copy trading AI",
+        "link": "https://www.etoro.com",
+        "logo": "https://www.etoro.com/favicon.ico"
+    },
+    {
+        "name": "TradingView",
+        "description": "Phân tích biểu đồ, AI hỗ trợ dự báo",
+        "link": "https://www.tradingview.com",
+        "logo": "https://www.tradingview.com/favicon.ico"
+    },
+    {
+        "name": "Zignaly",
+        "description": "Copy trading & AI trading",
+        "link": "https://zignaly.com",
+        "logo": "https://zignaly.com/favicon.ico"
+    },
+    {
+        "name": "Shrimpy",
+        "description": "Quản lý crypto & AI gợi ý",
+        "link": "https://www.shrimpy.io",
+        "logo": "https://www.shrimpy.io/favicon.ico"
+    },
+    {
+        "name": "CryptoHopper",
+        "description": "Bot & AI giao dịch crypto",
+        "link": "https://www.cryptohopper.com",
+        "logo": "https://www.cryptohopper.com/favicon.ico"
+    },
+    {
+        "name": "Coinrule",
+        "description": "Giao dịch crypto tự động AI",
+        "link": "https://coinrule.com",
+        "logo": "https://coinrule.com/favicon.ico"
+    },
+    {
+        "name": "Numerai",
+        "description": "Hedge fund & AI dữ liệu",
+        "link": "https://numer.ai",
+        "logo": "https://numer.ai/favicon.ico"
+    },
+    {
+        "name": "Kavout",
+        "description": "AI phân tích & dự đoán cổ phiếu",
+        "link": "https://www.kavout.com",
+        "logo": "https://www.kavout.com/favicon.ico"
+    },
+    {
+        "name": "AlphaSense",
+        "description": "AI phân tích dữ liệu tài chính",
+        "link": "https://www.alpha-sense.com",
+        "logo": "https://www.alpha-sense.com/favicon.ico"
+    },
+    {
+        "name": "Sentieo",
+        "description": "AI phân tích tài chính & dữ liệu",
+        "link": "https://www.sentieo.com",
+        "logo": "https://www.alpha-sense.com/favicon.ico"
+    },
+    {
+        "name": "Koyfin",
+        "description": "Phân tích thị trường & AI gợi ý",
+        "link": "https://www.koyfin.com",
+        "logo": "https://www.koyfin.com/favicon.ico"
+    },
+    {
+        "name": "TipRanks",
+        "description": "AI phân tích cổ phiếu & dự đoán",
+        "link": "https://www.tipranks.com",
+        "logo": "https://www.tipranks.com/favicon.ico"
+    },
+    {
+        "name": "YCharts",
+        "description": "Phân tích tài chính AI",
+        "link": "https://ycharts.com",
+        "logo": "https://ycharts.com/favicon.ico"
+    },
+    {
+        "name": "Simply Wall St",
+        "description": "AI phân tích cổ phiếu trực quan",
+        "link": "https://simplywall.st",
+        "logo": "https://simplywall.st/favicon.ico"
+    },
+    {
+        "name": "Finbox",
+        "description": "AI phân tích đầu tư",
+        "link": "https://finbox.com",
+        "logo": "https://finbox.com/favicon.ico"
+    },
+    {
+        "name": "Quiver Quant",
+        "description": "Dữ liệu & phân tích AI cho đầu tư",
+        "link": "https://www.quiverquant.com",
+        "logo": "https://www.quiverquant.com/favicon.ico"
+    },
+    {
+        "name": "Finsense",
+        "description": "AI quản lý tài chính cá nhân",
+        "link": "https://finsense.ai",
+        "logo": "https://finsense.ai/favicon.ico"
+    },
+    {
+        "name": "MoneyLion",
+        "description": "Quản lý tài chính & AI hỗ trợ",
+        "link": "https://www.moneylion.com",
+        "logo": "https://www.moneylion.com/favicon.ico"
+    },
+    {
+        "name": "Goodbudget",
+        "description": "AI lập kế hoạch chi tiêu & tiết kiệm",
+        "link": "https://www.goodbudget.com",
+        "logo": "https://www.goodbudget.com/favicon.ico"
+    },
+    {
+        "name": "Cleo AI",
+        "description": "Chatbot & AI quản lý tiền",
+        "link": "https://meetcleo.com",
+        "logo": "https://meetcleo.com/favicon.ico"
+    },
+    {
+        "name": "Finbox AI",
+        "description": "Phân tích & dự đoán đầu tư",
+        "link": "https://finbox.com",
+        "logo": "https://finbox.com/favicon.ico"
+    },
+    {
+        "name": "Tickeron",
+        "description": "AI phân tích cổ phiếu & thị trường",
+        "link": "https://www.tickeron.com",
+        "logo": "https://www.tickeron.com/favicon.ico"
+    },
+    {
+        "name": "TrendSpider",
+        "description": "AI phân tích kỹ thuật cổ phiếu",
+        "link": "https://trendspider.com",
+        "logo": "https://trendspider.com/favicon.ico"
+    },
+    {
+        "name": "Stock Rover",
+        "description": "Phân tích & quản lý đầu tư AI",
+        "link": "https://www.stockrover.com",
+        "logo": "https://www.stockrover.com/favicon.ico"
+    },
+    {
+        "name": "Wallmine",
+        "description": "AI theo dõi danh mục & cổ phiếu",
+        "link": "https://wallmine.com",
+        "logo": "https://wallmine.com/favicon.ico"
+    },
+    {
+        "name": "EquityBot",
+        "description": "AI phân tích & gợi ý đầu tư",
+        "link": "https://www.equitybot.com",
+        "logo": "https://www.equitybot.com/favicon.ico"
+    },
+    {
+        "name": "VantagePoint AI",
+        "description": "Phân tích & dự đoán thị trường",
+        "link": "https://www.vpforecast.com",
+        "logo": "https://www.vpforecast.com/favicon.ico"
+    },
+    {
+        "name": "Kavout AI",
+        "description": "AI dự đoán giá cổ phiếu",
+        "link": "https://www.kavout.com",
+        "logo": "https://www.kavout.com/favicon.ico"
+    },
+    {
+        "name": "Kensho",
+        "description": "AI phân tích dữ liệu & dự báo",
+        "link": "https://www.kensho.com",
+        "logo": "https://www.kensho.com/favicon.ico"
+    },
+    {
+        "name": "QuantConnect",
+        "description": "AI backtest & trading",
+        "link": "https://www.quantconnect.com",
+        "logo": "https://www.quantconnect.com/favicon.ico"
+    },
+    {
+        "name": "AlgoTrader",
+        "description": "Giao dịch tự động AI",
+        "link": "https://www.algotrader.com",
+        "logo": "https://www.algotrader.com/favicon.ico"
+    },
+    {
+        "name": "Trade Ideas",
+        "description": "AI tạo chiến lược & gợi ý cổ phiếu",
+        "link": "https://www.trade-ideas.com",
+        "logo": "https://www.trade-ideas.com/favicon.ico"
+    },
+    {
+        "name": "Ticker Tags",
+        "description": "AI phân tích xu hướng & cổ phiếu",
+        "link": "https://www.tickertags.com",
+        "logo": "https://www.tickertags.com/favicon.ico"
+    },
+    {
+        "name": "Accern",
+        "description": "AI phát hiện tin tức & thị trường",
+        "link": "https://www.accern.com",
+        "logo": "https://www.accern.com/favicon.ico"
+    },
+    {
+        "name": "Dataminr",
+        "description": "AI phân tích dữ liệu & tin tức tài chính",
+        "link": "https://www.dataminr.com",
+        "logo": "https://www.dataminr.com/favicon.ico"
+    },
+    {
+        "name": "Sentiment Investor",
+        "description": "AI phân tích sentiment & dự đoán",
+        "link": "https://www.sentimentinvestor.com",
+        "logo": "https://www.sentimentinvestor.com/favicon.ico"
+    }
+]
+            },
+            {
+                category: "Nhóm Giáo dục & Học tập AI (Education & Learning AI)",
+                color: "bg-pink-600 hover:bg-pink-700",
+                tools:[
+    {
+        "name": "Canva AI",
+        "description": "Thiết kế đồ họa & hình ảnh AI",
+        "link": "https://www.canva.com",
+        "logo": "https://www.canva.com/favicon.ico"
+    },
+    {
+        "name": "Adobe Firefly",
+        "description": "Tạo hình ảnh & thiết kế AI",
+        "link": "https://www.adobe.com/firefly",
+        "logo": "https://www.adobe.com/favicon.ico"
+    },
+    {
+        "name": "Figma AI",
+        "description": "Thiết kế UI/UX & gợi ý AI",
+        "link": "https://www.figma.com",
+        "logo": "https://www.figma.com/favicon.ico"
+    },
+    {
+        "name": "Runway",
+        "description": "Chỉnh sửa video & AI sáng tạo",
+        "link": "https://runwayml.com",
+        "logo": "https://runwayml.com/favicon.ico"
+    },
+    {
+        "name": "Lumen5",
+        "description": "Tạo video từ văn bản AI",
+        "link": "https://lumen5.com",
+        "logo": "https://lumen5.com/favicon.ico"
+    },
+    {
+        "name": "Pictory",
+        "description": "Tạo video AI từ bài viết",
+        "link": "https://pictory.ai",
+        "logo": "https://pictory.ai/favicon.ico"
+    },
+    {
+        "name": "Synthesia",
+        "description": "Tạo video avatar & AI nói chuyện",
+        "link": "https://www.synthesia.io",
+        "logo": "https://www.synthesia.io/favicon.ico"
+    },
+    {
+        "name": "DeepBrain AI",
+        "description": "Video AI từ văn bản",
+        "link": "https://www.deepbrain.io",
+        "logo": "https://www.deepbrain.io/favicon.ico"
+    },
+    {
+        "name": "Descript",
+        "description": "Chỉnh sửa video & audio AI",
+        "link": "https://www.descript.com",
+        "logo": "https://www.descript.com/favicon.ico"
+    },
+    {
+        "name": "InVideo",
+        "description": "Tạo video AI từ văn bản",
+        "link": "https://invideo.io",
+        "logo": "https://invideo.io/favicon.ico"
+    },
+    {
+        "name": "Animaker",
+        "description": "Tạo video hoạt hình AI",
+        "link": "https://www.animaker.com",
+        "logo": "https://www.animaker.com/favicon.ico"
+    },
+    {
+        "name": "Veed.io",
+        "description": "Chỉnh sửa video AI trực tuyến",
+        "link": "https://www.veed.io",
+        "logo": "https://www.veed.io/favicon.ico"
+    },
+    {
+        "name": "Motion AI",
+        "description": "Tạo animation & video AI",
+        "link": "https://motion.ai",
+        "logo": "https://motion.ai/favicon.ico"
+    },
+    {
+        "name": "ChatGPT Writer",
+        "description": "Viết nội dung & blog AI",
+        "link": "https://chat.openai.com",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/1/13/ChatGPT-Logo.png"
+    },
+    {
+        "name": "Jasper AI",
+        "description": "Viết bài blog, quảng cáo & email AI",
+        "link": "https://jasper.ai",
+        "logo": "https://www.jasper.ai/favicon.ico"
+    },
+    {
+        "name": "Copy.ai",
+        "description": "Viết nội dung marketing & social media AI",
+        "link": "https://copy.ai",
+        "logo": "https://www.copy.ai/favicon.ico"
+    },
+    {
+        "name": "Writesonic",
+        "description": "Viết bài & quảng cáo AI",
+        "link": "https://writesonic.com",
+        "logo": "https://writesonic.com/favicon.ico"
+    },
+    {
+        "name": "Sudowrite",
+        "description": "Viết sáng tạo & tiểu thuyết AI",
+        "link": "https://www.sudowrite.com",
+        "logo": "https://www.sudowrite.com/favicon.ico"
+    },
+    {
+        "name": "NovelAI",
+        "description": "Viết truyện & AI hỗ trợ sáng tạo",
+        "link": "https://novelai.net",
+        "logo": "https://novelai.net/favicon.ico"
+    },
+    {
+        "name": "ShortlyAI",
+        "description": "Viết nội dung AI",
+        "link": "https://www.shortlyai.com",
+        "logo": "https://www.shortlyai.com/favicon.ico"
+    },
+    {
+        "name": "CopySmith",
+        "description": "Viết nội dung & email marketing AI",
+        "link": "https://www.copysmith.ai",
+        "logo": "https://www.copysmith.ai/favicon.ico"
+    },
+    {
+        "name": "Peppertype.ai",
+        "description": "Viết bài & social media AI",
+        "link": "https://www.peppertype.ai",
+        "logo": "https://www.peppertype.ai/favicon.ico"
+    },
+    {
+        "name": "Rytr",
+        "description": "Viết nội dung AI",
+        "link": "https://rytr.me",
+        "logo": "https://rytr.me/favicon.ico"
+    },
+    {
+        "name": "Headlime",
+        "description": "Tạo content & quảng cáo AI",
+        "link": "https://headlime.com",
+        "logo": "https://headlime.com/favicon.ico"
+    },
+    {
+        "name": "Ink AI",
+        "description": "Viết content & SEO AI",
+        "link": "https://inkforall.com",
+        "logo": "https://inkforall.com/favicon.ico"
+    },
+    {
+        "name": "CopyMonkey",
+        "description": "Tạo mô tả sản phẩm & nội dung AI",
+        "link": "https://copymonkey.ai",
+        "logo": "https://copymonkey.ai/favicon.ico"
+    },
+    {
+        "name": "Writesonic Art",
+        "description": "Tạo hình ảnh từ văn bản AI",
+        "link": "https://writesonic.com",
+        "logo": "https://writesonic.com/favicon.ico"
+    },
+    {
+        "name": "MidJourney",
+        "description": "Tạo hình ảnh AI từ prompt",
+        "link": "https://www.midjourney.com",
+        "logo": "https://seeklogo.com/images/M/midjourney-logo-13C897B7D7-seeklogo.com.png"
+    },
+    {
+        "name": "DALL·E",
+        "description": "Tạo hình ảnh AI từ văn bản",
+        "link": "https://openai.com/dall-e",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Stable Diffusion",
+        "description": "AI tạo hình ảnh từ prompt",
+        "link": "https://stability.ai",
+        "logo": "https://stability.ai/favicon.ico"
+    },
+    {
+        "name": "NightCafe",
+        "description": "Tạo ảnh nghệ thuật AI",
+        "link": "https://creator.nightcafe.studio",
+        "logo": "https://creator.nightcafe.studio/favicon.ico"
+    },
+    {
+        "name": "DeepAI",
+        "description": "Tạo hình ảnh & artwork AI",
+        "link": "https://deepai.org",
+        "logo": "https://deepai.org/favicon.ico"
+    },
+    {
+        "name": "Artbreeder",
+        "description": "Tạo hình ảnh & nhân vật AI",
+        "link": "https://www.artbreeder.com",
+        "logo": "https://www.artbreeder.com/favicon.ico"
+    },
+    {
+        "name": "RunDiffusion",
+        "description": "AI tạo hình ảnh",
+        "link": "https://rundiffusion.com",
+        "logo": "https://rundiffusion.com/favicon.ico"
+    },
+    {
+        "name": "Soundraw",
+        "description": "Tạo nhạc AI",
+        "link": "https://soundraw.io",
+        "logo": "https://soundraw.io/favicon.ico"
+    },
+    {
+        "name": "Aiva",
+        "description": "AI sáng tác nhạc",
+        "link": "https://www.aiva.ai",
+        "logo": "https://www.aiva.ai/favicon.ico"
+    },
+    {
+        "name": "Amper Music",
+        "description": "Tạo nhạc nền AI",
+        "link": "https://www.ampermusic.com",
+        "logo": "https://www.ampermusic.com/favicon.ico"
+    },
+    {
+        "name": "Jukebox (OpenAI)",
+        "description": "Tạo nhạc & bài hát AI",
+        "link": "https://openai.com/research/jukebox",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Boomy",
+        "description": "AI tạo nhạc & bài hát nhanh",
+        "link": "https://boomy.com",
+        "logo": "https://boomy.com/favicon.ico"
+    },
+    {
+        "name": "Soundful",
+        "description": "AI tạo nhạc nền & podcast",
+        "link": "https://soundful.com",
+        "logo": "https://soundful.com/favicon.ico"
+    },
+    {
+        "name": "LALAL.AI",
+        "description": "Tách nhạc & giọng AI",
+        "link": "https://www.lalal.ai",
+        "logo": "https://www.lalal.ai/favicon.ico"
+    },
+    {
+        "name": "Cleanup.pictures",
+        "description": "AI xóa vật thể trong ảnh",
+        "link": "https://cleanup.pictures",
+        "logo": "https://cleanup.pictures/favicon.ico"
+    },
+    {
+        "name": "Remove.bg",
+        "description": "Xóa background AI",
+        "link": "https://www.remove.bg",
+        "logo": "https://www.remove.bg/favicon.ico"
+    },
+    {
+        "name": "HitPaw Watermark Remover",
+        "description": "AI xóa watermark & chỉnh sửa",
+        "link": "https://www.hitpaw.com",
+        "logo": "https://www.hitpaw.com/favicon.ico"
+    },
+    {
+        "name": "Let's Enhance",
+        "description": "AI nâng cấp & tăng độ phân giải ảnh",
+        "link": "https://letsenhance.io",
+        "logo": "https://letsenhance.io/favicon.ico"
+    },
+    {
+        "name": "Topaz Labs AI",
+        "description": "AI nâng cao chất lượng hình ảnh & video",
+        "link": "https://www.topazlabs.com",
+        "logo": "https://www.topazlabs.com/favicon.ico"
+    },
+    {
+        "name": "Deep Nostalgia",
+        "description": "AI animate hình ảnh",
+        "link": "https://www.myheritage.com/deep-nostalgia",
+        "logo": "https://www.myheritage.com/favicon.ico"
+    },
+    {
+        "name": "Reface",
+        "description": "AI đổi mặt & tạo video",
+        "link": "https://reface.app",
+        "logo": "https://reface.app/favicon.ico"
+    },
+    {
+        "name": "Wombo Dream",
+        "description": "AI tạo hình ảnh & artwork",
+        "link": "https://www.wombo.art",
+        "logo": "https://www.wombo.art/favicon.ico"
+    },
+    {
+        "name": "Fotor AI",
+        "description": "Tạo & chỉnh sửa hình ảnh AI",
+        "link": "https://www.fotor.com",
+        "logo": "https://www.fotor.com/favicon.ico"
+    }
+]
+            },
+            {
+                category: "Nhóm Sáng tạo & Nội dung AI (Creativity & Content AI)",
+                color: "bg-blue-600 hover:bg-blue-700",
+                tools: [
+    {
+        "name": "Notion AI",
+        "description": "Quản lý dự án, ghi chú & AI hỗ trợ",
+        "link": "https://www.notion.so",
+        "logo": "https://www.notion.so/images/favicon.ico"
+    },
+    {
+        "name": "Monday.com AI",
+        "description": "Quản lý dự án & workflow AI",
+        "link": "https://www.monday.com",
+        "logo": "https://www.monday.com/favicon.ico"
+    },
+    {
+        "name": "Asana AI",
+        "description": "Quản lý nhiệm vụ & tự động hóa AI",
+        "link": "https://asana.com",
+        "logo": "https://asana.com/favicon.ico"
+    },
+    {
+        "name": "Trello AI",
+        "description": "Quản lý dự án & bảng Kanban AI",
+        "link": "https://trello.com",
+        "logo": "https://trello.com/favicon.ico"
+    },
+    {
+        "name": "ClickUp AI",
+        "description": "Quản lý dự án, công việc & AI hỗ trợ",
+        "link": "https://clickup.com",
+        "logo": "https://clickup.com/favicon.ico"
+    },
+    {
+        "name": "Smartsheet AI",
+        "description": "Quản lý dự án & workflow AI",
+        "link": "https://www.smartsheet.com",
+        "logo": "https://www.smartsheet.com/favicon.ico"
+    },
+    {
+        "name": "Wrike AI",
+        "description": "Quản lý dự án & AI tự động hóa",
+        "link": "https://www.wrike.com",
+        "logo": "https://www.wrike.com/favicon.ico"
+    },
+    {
+        "name": "Zoho Projects AI",
+        "description": "Quản lý dự án & CRM AI",
+        "link": "https://www.zoho.com/projects",
+        "logo": "https://www.zoho.com/favicon.ico"
+    },
+    {
+        "name": "Airtable AI",
+        "description": "Quản lý dữ liệu & workflow AI",
+        "link": "https://airtable.com",
+        "logo": "https://airtable.com/favicon.ico"
+    },
+    {
+        "name": "Coda AI",
+        "description": "Quản lý dự án & docs AI",
+        "link": "https://coda.io",
+        "logo": "https://coda.io/favicon.ico"
+    },
+    {
+        "name": "Slack AI",
+        "description": "Tự động hóa chat & workflow AI",
+        "link": "https://slack.com",
+        "logo": "https://slack.com/favicon.ico"
+    },
+    {
+        "name": "Microsoft Viva AI",
+        "description": "Nâng cao hiệu suất nhân sự & quản lý",
+        "link": "https://www.microsoft.com/viva",
+        "logo": "https://www.microsoft.com/favicon.ico"
+    },
+    {
+        "name": "Google Workspace AI",
+        "description": "AI hỗ trợ Gmail, Docs, Sheets",
+        "link": "https://workspace.google.com",
+        "logo": "https://workspace.google.com/favicon.ico"
+    },
+    {
+        "name": "Xero AI",
+        "description": "Quản lý kế toán & tài chính AI",
+        "link": "https://www.xero.com",
+        "logo": "https://www.xero.com/favicon.ico"
+    },
+    {
+        "name": "QuickBooks AI",
+        "description": "Quản lý kế toán & hóa đơn AI",
+        "link": "https://quickbooks.intuit.com",
+        "logo": "https://quickbooks.intuit.com/favicon.ico"
+    },
+    {
+        "name": "FreshBooks AI",
+        "description": "Quản lý kế toán & chi phí AI",
+        "link": "https://www.freshbooks.com",
+        "logo": "https://www.freshbooks.com/favicon.ico"
+    },
+    {
+        "name": "Sage AI",
+        "description": "Quản lý kế toán & doanh nghiệp AI",
+        "link": "https://www.sage.com",
+        "logo": "https://www.sage.com/favicon.ico"
+    },
+    {
+        "name": "Expensify",
+        "description": "Quản lý chi phí & AI",
+        "link": "https://www.expensify.com",
+        "logo": "https://www.expensify.com/favicon.ico"
+    },
+    {
+        "name": "Zoho Books AI",
+        "description": "Kế toán & quản lý tài chính AI",
+        "link": "https://www.zoho.com/books",
+        "logo": "https://www.zoho.com/favicon.ico"
+    },
+    {
+        "name": "HubSpot AI",
+        "description": "CRM & tự động hóa marketing & sales",
+        "link": "https://www.hubspot.com",
+        "logo": "https://www.hubspot.com/favicon.ico"
+    },
+    {
+        "name": "Salesforce Einstein",
+        "description": "CRM & phân tích dữ liệu AI",
+        "link": "https://www.salesforce.com",
+        "logo": "https://www.salesforce.com/favicon.ico"
+    },
+    {
+        "name": "Pipedrive AI",
+        "description": "Quản lý bán hàng & AI gợi ý",
+        "link": "https://www.pipedrive.com",
+        "logo": "https://www.pipedrive.com/favicon.ico"
+    },
+    {
+        "name": "Zoho CRM AI",
+        "description": "CRM & dự đoán bán hàng AI",
+        "link": "https://www.zoho.com/crm",
+        "logo": "https://www.zoho.com/favicon.ico"
+    },
+    {
+        "name": "Monday Sales AI",
+        "description": "AI hỗ trợ bán hàng & CRM",
+        "link": "https://monday.com",
+        "logo": "https://www.monday.com/favicon.ico"
+    },
+    {
+        "name": "Drift AI",
+        "description": "Chatbot & AI bán hàng",
+        "link": "https://www.drift.com",
+        "logo": "https://www.drift.com/favicon.ico"
+    },
+    {
+        "name": "Intercom AI",
+        "description": "Chatbot & chăm sóc khách hàng AI",
+        "link": "https://www.intercom.com",
+        "logo": "https://www.intercom.com/favicon.ico"
+    },
+    {
+        "name": "HubSpot Service AI",
+        "description": "AI chăm sóc khách hàng & CRM",
+        "link": "https://www.hubspot.com/products/service",
+        "logo": "https://www.hubspot.com/favicon.ico"
+    },
+    {
+        "name": "Zoho Desk AI",
+        "description": "Quản lý hỗ trợ khách hàng AI",
+        "link": "https://www.zoho.com/desk",
+        "logo": "https://www.zoho.com/favicon.ico"
+    },
+    {
+        "name": "Freshdesk AI",
+        "description": "Quản lý dịch vụ & hỗ trợ AI",
+        "link": "https://freshdesk.com",
+        "logo": "https://freshdesk.com/favicon.ico"
+    },
+    {
+        "name": "Zendesk AI",
+        "description": "Hỗ trợ khách hàng & ticket AI",
+        "link": "https://www.zendesk.com",
+        "logo": "https://www.zendesk.com/favicon.ico"
+    },
+    {
+        "name": "Gusto AI",
+        "description": "Quản lý nhân sự & lương AI",
+        "link": "https://gusto.com",
+        "logo": "https://gusto.com/favicon.ico"
+    },
+    {
+        "name": "BambooHR AI",
+        "description": "Quản lý nhân sự & workflow AI",
+        "link": "https://www.bamboohr.com",
+        "logo": "https://www.bamboohr.com/favicon.ico"
+    },
+    {
+        "name": "Workday AI",
+        "description": "Quản lý nhân sự & tài chính AI",
+        "link": "https://www.workday.com",
+        "logo": "https://www.workday.com/favicon.ico"
+    },
+    {
+        "name": "Rippling AI",
+        "description": "HR & IT automation AI",
+        "link": "https://www.rippling.com",
+        "logo": "https://www.rippling.com/favicon.ico"
+    },
+    {
+        "name": "Kronos AI",
+        "description": "Quản lý nhân sự & chấm công AI",
+        "link": "https://www.ukg.com",
+        "logo": "https://www.ukg.com/favicon.ico"
+    },
+    {
+        "name": "Zoho People AI",
+        "description": "Quản lý nhân sự AI",
+        "link": "https://www.zoho.com/people",
+        "logo": "https://www.zoho.com/favicon.ico"
+    },
+    {
+        "name": "Personio AI",
+        "description": "HR & payroll AI",
+        "link": "https://www.personio.com",
+        "logo": "https://www.personio.com/favicon.ico"
+    },
+    {
+        "name": "Trello for Business AI",
+        "description": "Quản lý dự án & team AI",
+        "link": "https://trello.com",
+        "logo": "https://trello.com/favicon.ico"
+    },
+    {
+        "name": "Basecamp AI",
+        "description": "Quản lý dự án & team AI",
+        "link": "https://basecamp.com",
+        "logo": "https://basecamp.com/favicon.ico"
+    },
+    {
+        "name": "Teamwork AI",
+        "description": "Quản lý dự án & AI hỗ trợ team",
+        "link": "https://www.teamwork.com",
+        "logo": "https://www.teamwork.com/favicon.ico"
+    },
+    {
+        "name": "Notion AI Templates",
+        "description": "AI tạo template & workflow",
+        "link": "https://www.notion.so",
+        "logo": "https://www.notion.so/images/favicon.ico"
+    },
+    {
+        "name": "Monday Automations AI",
+        "description": "AI tự động hóa quy trình & dự án",
+        "link": "https://monday.com",
+        "logo": "https://www.monday.com/favicon.ico"
+    },
+    {
+        "name": "Asana Automation AI",
+        "description": "AI tự động hóa nhiệm vụ & workflow",
+        "link": "https://asana.com",
+        "logo": "https://asana.com/favicon.ico"
+    },
+    {
+        "name": "Airtable Automations AI",
+        "description": "AI hỗ trợ tự động hóa dữ liệu & dự án",
+        "link": "https://airtable.com",
+        "logo": "https://airtable.com/favicon.ico"
+    },
+    {
+        "name": "Coda AI",
+        "description": "AI tạo docs & workflow thông minh",
+        "link": "https://coda.io",
+        "logo": "https://coda.io/favicon.ico"
+    },
+    {
+        "name": "Slack Workflow AI",
+        "description": "AI tự động hóa quy trình chat & thông báo",
+        "link": "https://slack.com",
+        "logo": "https://slack.com/favicon.ico"
+    },
+    {
+        "name": "Microsoft Power Automate AI",
+        "description": "Tự động hóa công việc & AI",
+        "link": "https://flow.microsoft.com",
+        "logo": "https://flow.microsoft.com/favicon.ico"
+    },
+    {
+        "name": "Zapier AI",
+        "description": "Kết nối & tự động hóa app AI",
+        "link": "https://zapier.com",
+        "logo": "https://zapier.com/favicon.ico"
+    },
+    {
+        "name": "Integromat (Make) AI",
+        "description": "Tự động hóa workflow & AI",
+        "link": "https://www.make.com",
+        "logo": "https://www.make.com/favicon.ico"
+    },
+    {
+        "name": "Automate.io",
+        "description": "Kết nối ứng dụng & AI tự động hóa",
+        "link": "https://www.automate.io",
+        "logo": "https://www.automate.io/favicon.ico"
+    }
+]
+            },
+            {
+                category: "Nhóm Sức khỏe & Y tế AI (Health & Medical AI)",
+                color: "bg-green-600 hover:bg-green-700",
+                tools:[
+    {
+        "name": "MyFitnessPal",
+        "description": "Theo dõi dinh dưỡng & AI gợi ý ăn uống",
+        "link": "https://www.myfitnesspal.com",
+        "logo": "https://www.myfitnesspal.com/favicon.ico"
+    },
+    {
+        "name": "Fitbit AI",
+        "description": "Theo dõi sức khỏe & tập luyện AI",
+        "link": "https://www.fitbit.com",
+        "logo": "https://www.fitbit.com/favicon.ico"
+    },
+    {
+        "name": "Apple Health",
+        "description": "Theo dõi sức khỏe, AI phân tích dữ liệu",
+        "link": "https://www.apple.com/health",
+        "logo": "https://www.apple.com/favicon.ico"
+    },
+    {
+        "name": "Google Fit",
+        "description": "Theo dõi sức khỏe & AI gợi ý tập luyện",
+        "link": "https://www.google.com/fit",
+        "logo": "https://www.google.com/favicon.ico"
+    },
+    {
+        "name": "Samsung Health",
+        "description": "Theo dõi sức khỏe & AI hỗ trợ",
+        "link": "https://www.samsung.com/health",
+        "logo": "https://www.samsung.com/favicon.ico"
+    },
+    {
+        "name": "Headspace",
+        "description": "Thiền & AI hướng dẫn mindfulness",
+        "link": "https://www.headspace.com",
+        "logo": "https://www.headspace.com/favicon.ico"
+    },
+    {
+        "name": "Calm",
+        "description": "Thiền, giấc ngủ & AI hướng dẫn",
+        "link": "https://www.calm.com",
+        "logo": "https://www.calm.com/favicon.ico"
+    },
+    {
+        "name": "Sleep Cycle",
+        "description": "Theo dõi giấc ngủ & AI phân tích",
+        "link": "https://www.sleepcycle.com",
+        "logo": "https://www.sleepcycle.com/favicon.ico"
+    },
+    {
+        "name": "WHOOP",
+        "description": "Theo dõi thể lực & AI gợi ý cải thiện",
+        "link": "https://www.whoop.com",
+        "logo": "https://www.whoop.com/favicon.ico"
+    },
+    {
+        "name": "Oura Ring",
+        "description": "Theo dõi giấc ngủ & sức khỏe AI",
+        "link": "https://ouraring.com",
+        "logo": "https://ouraring.com/favicon.ico"
+    },
+    {
+        "name": "Noom",
+        "description": "Giảm cân & AI huấn luyện cá nhân",
+        "link": "https://www.noom.com",
+        "logo": "https://www.noom.com/favicon.ico"
+    },
+    {
+        "name": "BetterUp",
+        "description": "AI coaching sức khỏe tinh thần & phát triển",
+        "link": "https://www.betterup.com",
+        "logo": "https://www.betterup.com/favicon.ico"
+    },
+    {
+        "name": "Ada Health",
+        "description": "Chẩn đoán triệu chứng AI",
+        "link": "https://ada.com",
+        "logo": "https://ada.com/favicon.ico"
+    },
+    {
+        "name": "Buoy Health",
+        "description": "Chẩn đoán & gợi ý điều trị AI",
+        "link": "https://www.buoyhealth.com",
+        "logo": "https://www.buoyhealth.com/favicon.ico"
+    },
+    {
+        "name": "Babylon Health",
+        "description": "Khám & tư vấn AI",
+        "link": "https://www.babylonhealth.com",
+        "logo": "https://www.babylonhealth.com/favicon.ico"
+    },
+    {
+        "name": "K Health",
+        "description": "AI chẩn đoán & bác sĩ trực tuyến",
+        "link": "https://www.khealth.com",
+        "logo": "https://www.khealth.com/favicon.ico"
+    },
+    {
+        "name": "Mediktor",
+        "description": "AI chẩn đoán & gợi ý điều trị",
+        "link": "https://www.mediktor.com",
+        "logo": "https://www.mediktor.com/favicon.ico"
+    },
+    {
+        "name": "SkinVision",
+        "description": "AI kiểm tra sức khỏe da",
+        "link": "https://www.skinvision.com",
+        "logo": "https://www.skinvision.com/favicon.ico"
+    },
+    {
+        "name": "Flo",
+        "description": "Theo dõi chu kỳ kinh nguyệt & AI gợi ý",
+        "link": "https://www.flo.health",
+        "logo": "https://www.flo.health/favicon.ico"
+    },
+    {
+        "name": "Clue",
+        "description": "Theo dõi chu kỳ & sức khỏe sinh sản AI",
+        "link": "https://www.helloclue.com",
+        "logo": "https://www.helloclue.com/favicon.ico"
+    },
+    {
+        "name": "Natural Cycles",
+        "description": "AI theo dõi sinh sản & chu kỳ",
+        "link": "https://www.naturalcycles.com",
+        "logo": "https://www.naturalcycles.com/favicon.ico"
+    },
+    {
+        "name": "Peloton",
+        "description": "Tập luyện & AI gợi ý bài tập",
+        "link": "https://www.onepeloton.com",
+        "logo": "https://www.onepeloton.com/favicon.ico"
+    },
+    {
+        "name": "Zwift",
+        "description": "Tập thể thao & AI cá nhân hóa",
+        "link": "https://www.zwift.com",
+        "logo": "https://www.zwift.com/favicon.ico"
+    },
+    {
+        "name": "Fitbod",
+        "description": "Tạo kế hoạch tập luyện AI",
+        "link": "https://www.fitbod.me",
+        "logo": "https://www.fitbod.me/favicon.ico"
+    },
+    {
+        "name": "Freeletics",
+        "description": "Tập luyện AI & coaching",
+        "link": "https://www.freeletics.com",
+        "logo": "https://www.freeletics.com/favicon.ico"
+    },
+    {
+        "name": "Nike Training Club",
+        "description": "Tập luyện AI & bài tập cá nhân",
+        "link": "https://www.nike.com/ntc-app",
+        "logo": "https://www.nike.com/favicon.ico"
+    },
+    {
+        "name": "MyNetDiary",
+        "description": "Theo dõi calo & AI gợi ý ăn uống",
+        "link": "https://www.mynetdiary.com",
+        "logo": "https://www.mynetdiary.com/favicon.ico"
+    },
+    {
+        "name": "Cronometer",
+        "description": "Theo dõi dinh dưỡng & AI phân tích",
+        "link": "https://cronometer.com",
+        "logo": "https://cronometer.com/favicon.ico"
+    },
+    {
+        "name": "Yazio",
+        "description": "Theo dõi calo & AI gợi ý chế độ ăn",
+        "link": "https://www.yazio.com",
+        "logo": "https://www.yazio.com/favicon.ico"
+    },
+    {
+        "name": "Lifesum",
+        "description": "Dinh dưỡng & tập luyện AI",
+        "link": "https://www.lifesum.com",
+        "logo": "https://www.lifesum.com/favicon.ico"
+    },
+    {
+        "name": "HealthTap",
+        "description": "Tư vấn bác sĩ & AI hỗ trợ",
+        "link": "https://www.healthtap.com",
+        "logo": "https://www.healthtap.com/favicon.ico"
+    },
+    {
+        "name": "Babylon AI",
+        "description": "Tư vấn & chẩn đoán bệnh AI",
+        "link": "https://www.babylonhealth.com",
+        "logo": "https://www.babylonhealth.com/favicon.ico"
+    },
+    {
+        "name": "Your.MD",
+        "description": "Chẩn đoán & hướng dẫn sức khỏe AI",
+        "link": "https://www.your.md",
+        "logo": "https://www.your.md/favicon.ico"
+    },
+    {
+        "name": "Infermedica",
+        "description": "AI phân tích triệu chứng & hướng dẫn",
+        "link": "https://www.infermedica.com",
+        "logo": "https://www.infermedica.com/favicon.ico"
+    },
+    {
+        "name": "Buoy Health AI",
+        "description": "AI chẩn đoán & chăm sóc sức khỏe",
+        "link": "https://www.buoyhealth.com",
+        "logo": "https://www.buoyhealth.com/favicon.ico"
+    },
+    {
+        "name": "Mediktor AI",
+        "description": "Phân tích triệu chứng & hướng dẫn",
+        "link": "https://www.mediktor.com",
+        "logo": "https://www.mediktor.com/favicon.ico"
+    },
+    {
+        "name": "Viz.ai",
+        "description": "AI chẩn đoán hình ảnh y tế",
+        "link": "https://www.viz.ai",
+        "logo": "https://www.viz.ai/favicon.ico"
+    },
+    {
+        "name": "PathAI",
+        "description": "AI chẩn đoán bệnh & hình ảnh",
+        "link": "https://www.pathai.com",
+        "logo": "https://www.pathai.com/favicon.ico"
+    },
+    {
+        "name": "Butterfly Network",
+        "description": "AI siêu âm & y tế di động",
+        "link": "https://www.butterflynetwork.com",
+        "logo": "https://www.butterflynetwork.com/favicon.ico"
+    },
+    {
+        "name": "Caption Health",
+        "description": "AI hướng dẫn siêu âm & chẩn đoán",
+        "link": "https://www.captionhealth.com",
+        "logo": "https://www.captionhealth.com/favicon.ico"
+    },
+    {
+        "name": "Cardiogram",
+        "description": "Theo dõi tim mạch & AI cảnh báo",
+        "link": "https://www.cardiogram.com",
+        "logo": "https://www.cardiogram.com/favicon.ico"
+    },
+    {
+        "name": "AliveCor Kardia",
+        "description": "ECG & AI phân tích tim",
+        "link": "https://www.alivecor.com",
+        "logo": "https://www.alivecor.com/favicon.ico"
+    },
+    {
+        "name": "Qardio",
+        "description": "Theo dõi tim & sức khỏe AI",
+        "link": "https://www.qardio.com",
+        "logo": "https://www.qardio.com/favicon.ico"
+    },
+    {
+        "name": "Omada Health",
+        "description": "Sức khỏe & AI coaching",
+        "link": "https://www.omadahealth.com",
+        "logo": "https://www.omadahealth.com/favicon.ico"
+    },
+    {
+        "name": "Lark Health",
+        "description": "AI huấn luyện sức khỏe & giảm cân",
+        "link": "https://www.lark.com",
+        "logo": "https://www.lark.com/favicon.ico"
+    },
+    {
+        "name": "Kaia Health",
+        "description": "AI trị liệu & vật lý trị liệu",
+        "link": "https://www.kaiahealth.com",
+        "logo": "https://www.kaiahealth.com/favicon.ico"
+    },
+    {
+        "name": "Hinge Health",
+        "description": "AI hỗ trợ phục hồi cơ xương khớp",
+        "link": "https://www.hingehealth.com",
+        "logo": "https://www.hingehealth.com/favicon.ico"
+    },
+    {
+        "name": "Cognoa",
+        "description": "AI chẩn đoán & hỗ trợ trẻ em",
+        "link": "https://www.cognoa.com",
+        "logo": "https://www.cognoa.com/favicon.ico"
+    },
+    {
+        "name": "Woebot",
+        "description": "AI hỗ trợ sức khỏe tinh thần",
+        "link": "https://woebothealth.com",
+        "logo": "https://woebothealth.com/favicon.ico"
+    },
+    {
+        "name": "Wysa",
+        "description": "AI tư vấn tâm lý & hỗ trợ tinh thần",
+        "link": "https://www.wysa.io",
+        "logo": "https://www.wysa.io/favicon.ico"
+    }
+]
+            },
+            {
+                category: "Nhóm Du lịch & Giao thông AI (Travel & Transportation AI)",
+                color: "bg-yellow-600 hover:bg-yellow-700",
+                tools: [
+    {
+        "name": "Google Maps AI",
+        "description": "Điều hướng & gợi ý tuyến đường AI",
+        "link": "https://maps.google.com",
+        "logo": "https://www.google.com/favicon.ico"
+    },
+    {
+        "name": "Waze",
+        "description": "Điều hướng & AI dự đoán giao thông",
+        "link": "https://www.waze.com",
+        "logo": "https://www.waze.com/favicon.ico"
+    },
+    {
+        "name": "Citymapper",
+        "description": "AI lên kế hoạch di chuyển & phương tiện",
+        "link": "https://citymapper.com",
+        "logo": "https://citymapper.com/favicon.ico"
+    },
+    {
+        "name": "Moovit",
+        "description": "AI gợi ý tuyến đường công cộng",
+        "link": "https://moovitapp.com",
+        "logo": "https://moovitapp.com/favicon.ico"
+    },
+    {
+        "name": "Uber",
+        "description": "AI tối ưu lộ trình & đặt xe",
+        "link": "https://www.uber.com",
+        "logo": "https://www.uber.com/favicon.ico"
+    },
+    {
+        "name": "Lyft",
+        "description": "AI điều hướng & chia sẻ xe",
+        "link": "https://www.lyft.com",
+        "logo": "https://www.lyft.com/favicon.ico"
+    },
+    {
+        "name": "Bolt",
+        "description": "Đặt xe & AI tối ưu lộ trình",
+        "link": "https://bolt.eu",
+        "logo": "https://bolt.eu/favicon.ico"
+    },
+    {
+        "name": "Grab",
+        "description": "Giao thông & AI tối ưu dịch vụ",
+        "link": "https://www.grab.com",
+        "logo": "https://www.grab.com/favicon.ico"
+    },
+    {
+        "name": "DiDi",
+        "description": "AI quản lý di chuyển & đặt xe",
+        "link": "https://www.didiglobal.com",
+        "logo": "https://www.didiglobal.com/favicon.ico"
+    },
+    {
+        "name": "BlaBlaCar",
+        "description": "Chia sẻ xe đường dài & AI",
+        "link": "https://www.blablacar.com",
+        "logo": "https://www.blablacar.com/favicon.ico"
+    },
+    {
+        "name": "Rome2rio",
+        "description": "Lập kế hoạch du lịch & AI gợi ý",
+        "link": "https://www.rome2rio.com",
+        "logo": "https://www.rome2rio.com/favicon.ico"
+    },
+    {
+        "name": "Skyscanner",
+        "description": "Tìm vé máy bay & AI gợi ý giá tốt",
+        "link": "https://www.skyscanner.com",
+        "logo": "https://www.skyscanner.com/favicon.ico"
+    },
+    {
+        "name": "Kayak",
+        "description": "So sánh vé & AI dự đoán giá",
+        "link": "https://www.kayak.com",
+        "logo": "https://www.kayak.com/favicon.ico"
+    },
+    {
+        "name": "Expedia",
+        "description": "Đặt vé, khách sạn & AI gợi ý",
+        "link": "https://www.expedia.com",
+        "logo": "https://www.expedia.com/favicon.ico"
+    },
+    {
+        "name": "Booking.com",
+        "description": "Đặt phòng & AI gợi ý khách sạn",
+        "link": "https://www.booking.com",
+        "logo": "https://www.booking.com/favicon.ico"
+    },
+    {
+        "name": "Hopper",
+        "description": "AI dự đoán giá vé & đặt vé máy bay",
+        "link": "https://www.hopper.com",
+        "logo": "https://www.hopper.com/favicon.ico"
+    },
+    {
+        "name": "TripIt",
+        "description": "Lập kế hoạch chuyến đi & AI quản lý lịch",
+        "link": "https://www.tripit.com",
+        "logo": "https://www.tripit.com/favicon.ico"
+    },
+    {
+        "name": "TravelPerk",
+        "description": "Quản lý chuyến đi công ty & AI",
+        "link": "https://www.travelperk.com",
+        "logo": "https://www.travelperk.com/favicon.ico"
+    },
+    {
+        "name": "Roadtrippers",
+        "description": "Lập kế hoạch road trip & AI",
+        "link": "https://www.roadtrippers.com",
+        "logo": "https://www.roadtrippers.com/favicon.ico"
+    },
+    {
+        "name": "AirBnB",
+        "description": "AI gợi ý chỗ ở & trải nghiệm",
+        "link": "https://www.airbnb.com",
+        "logo": "https://www.airbnb.com/favicon.ico"
+    },
+    {
+        "name": "Vrbo",
+        "description": "AI gợi ý chỗ nghỉ & du lịch",
+        "link": "https://www.vrbo.com",
+        "logo": "https://www.vrbo.com/favicon.ico"
+    },
+    {
+        "name": "TripAdvisor",
+        "description": "AI gợi ý điểm du lịch & review",
+        "link": "https://www.tripadvisor.com",
+        "logo": "https://www.tripadvisor.com/favicon.ico"
+    },
+    {
+        "name": "Google Travel",
+        "description": "Lập kế hoạch & AI gợi ý chuyến đi",
+        "link": "https://www.google.com/travel",
+        "logo": "https://www.google.com/favicon.ico"
+    },
+    {
+        "name": "Hopper AI",
+        "description": "AI dự đoán giá vé & thông báo",
+        "link": "https://www.hopper.com",
+        "logo": "https://www.hopper.com/favicon.ico"
+    },
+    {
+        "name": "Rome2Rio AI",
+        "description": "AI gợi ý phương tiện & tuyến đường",
+        "link": "https://www.rome2rio.com",
+        "logo": "https://www.rome2rio.com/favicon.ico"
+    },
+    {
+        "name": "Omio",
+        "description": "So sánh vé tàu, xe & máy bay AI",
+        "link": "https://www.omio.com",
+        "logo": "https://www.omio.com/favicon.ico"
+    },
+    {
+        "name": "GoEuro",
+        "description": "So sánh phương tiện & AI",
+        "link": "https://www.goeuro.com",
+        "logo": "https://www.omio.com/favicon.ico"
+    },
+    {
+        "name": "Skiplagged",
+        "description": "AI tìm vé máy bay giá rẻ",
+        "link": "https://www.skiplagged.com",
+        "logo": "https://www.skiplagged.com/favicon.ico"
+    },
+    {
+        "name": "Kiwi.com",
+        "description": "AI tối ưu chuyến đi & vé máy bay",
+        "link": "https://www.kiwi.com",
+        "logo": "https://www.kiwi.com/favicon.ico"
+    },
+    {
+        "name": "Rome2Rio Planner",
+        "description": "AI lập kế hoạch di chuyển & du lịch",
+        "link": "https://www.rome2rio.com",
+        "logo": "https://www.rome2rio.com/favicon.ico"
+    },
+    {
+        "name": "Travely AI",
+        "description": "AI lập kế hoạch chuyến đi cá nhân",
+        "link": "https://travely.ai",
+        "logo": "https://travely.ai/favicon.ico"
+    },
+    {
+        "name": "Hopper Flights AI",
+        "description": "AI dự đoán giá vé máy bay",
+        "link": "https://www.hopper.com",
+        "logo": "https://www.hopper.com/favicon.ico"
+    },
+    {
+        "name": "Trip.com",
+        "description": "Đặt vé & AI gợi ý chuyến đi",
+        "link": "https://www.trip.com",
+        "logo": "https://www.trip.com/favicon.ico"
+    },
+    {
+        "name": "Kayak AI",
+        "description": "AI dự đoán giá & gợi ý chuyến đi",
+        "link": "https://www.kayak.com",
+        "logo": "https://www.kayak.com/favicon.ico"
+    },
+    {
+        "name": "Rome2Rio Travel AI",
+        "description": "AI tối ưu lộ trình & phương tiện",
+        "link": "https://www.rome2rio.com",
+        "logo": "https://www.rome2rio.com/favicon.ico"
+    },
+    {
+        "name": "TravelAI",
+        "description": "AI gợi ý chuyến đi & trải nghiệm",
+        "link": "https://www.travelai.com",
+        "logo": "https://www.travelai.com/favicon.ico"
+    },
+    {
+        "name": "Hopper Hotels AI",
+        "description": "AI dự đoán giá khách sạn",
+        "link": "https://www.hopper.com",
+        "logo": "https://www.hopper.com/favicon.ico"
+    },
+    {
+        "name": "Booking AI",
+        "description": "AI gợi ý chỗ ở & giá tốt",
+        "link": "https://www.booking.com",
+        "logo": "https://www.booking.com/favicon.ico"
+    },
+    {
+        "name": "Expedia AI",
+        "description": "AI gợi ý chuyến đi & giá tốt",
+        "link": "https://www.expedia.com",
+        "logo": "https://www.expedia.com/favicon.ico"
+    },
+    {
+        "name": "AirBnB AI",
+        "description": "AI gợi ý căn hộ & trải nghiệm",
+        "link": "https://www.airbnb.com",
+        "logo": "https://www.airbnb.com/favicon.ico"
+    },
+    {
+        "name": "Uber AI",
+        "description": "AI tối ưu tuyến đường & đặt xe",
+        "link": "https://www.uber.com",
+        "logo": "https://www.uber.com/favicon.ico"
+    },
+    {
+        "name": "Lyft AI",
+        "description": "AI dự đoán lưu lượng & đặt xe",
+        "link": "https://www.lyft.com",
+        "logo": "https://www.lyft.com/favicon.ico"
+    },
+    {
+        "name": "Moovit AI",
+        "description": "AI gợi ý lộ trình & phương tiện",
+        "link": "https://moovitapp.com",
+        "logo": "https://moovitapp.com/favicon.ico"
+    },
+    {
+        "name": "Citymapper AI",
+        "description": "AI dự đoán tuyến đường & giao thông",
+        "link": "https://citymapper.com",
+        "logo": "https://citymapper.com/favicon.ico"
+    },
+    {
+        "name": "Waze AI",
+        "description": "AI cảnh báo giao thông & điều hướng",
+        "link": "https://www.waze.com",
+        "logo": "https://www.waze.com/favicon.ico"
+    },
+    {
+        "name": "BlaBlaCar AI",
+        "description": "AI tối ưu chia sẻ xe đường dài",
+        "link": "https://www.blablacar.com",
+        "logo": "https://www.blablacar.com/favicon.ico"
+    },
+    {
+        "name": "Bolt AI",
+        "description": "AI dự đoán thời gian & tuyến đường",
+        "link": "https://bolt.eu",
+        "logo": "https://bolt.eu/favicon.ico"
+    },
+    {
+        "name": "DiDi AI",
+        "description": "AI gợi ý tuyến đường & đặt xe",
+        "link": "https://www.didiglobal.com",
+        "logo": "https://www.didiglobal.com/favicon.ico"
+    },
+    {
+        "name": "Travelytics",
+        "description": "AI phân tích du lịch & giá cả",
+        "link": "https://www.travelytics.com",
+        "logo": "https://www.travelytics.com/favicon.ico"
+    },
+    {
+        "name": "Hopper Trip AI",
+        "description": "AI tối ưu chuyến đi & chi phí",
+        "link": "https://www.hopper.com",
+        "logo": "https://www.hopper.com/favicon.ico"
+    }
+]
+
+            },
+            {
+                category: "Nhóm Mua sắm & Thương mại AI (Shopping & E-commerce AI)",
+                color: "bg-red-600 hover:bg-red-700",
+                tools: [
+    {
+        "name": "Shopify AI",
+        "description": "AI hỗ trợ bán hàng & quản lý cửa hàng",
+        "link": "https://www.shopify.com",
+        "logo": "https://www.shopify.com/favicon.ico"
+    },
+    {
+        "name": "Amazon AI",
+        "description": "AI gợi ý sản phẩm & tối ưu bán hàng",
+        "link": "https://www.amazon.com",
+        "logo": "https://www.amazon.com/favicon.ico"
+    },
+    {
+        "name": "eBay AI",
+        "description": "AI gợi ý sản phẩm & tối ưu đấu giá",
+        "link": "https://www.ebay.com",
+        "logo": "https://www.ebay.com/favicon.ico"
+    },
+    {
+        "name": "Etsy AI",
+        "description": "AI gợi ý sản phẩm handmade & tối ưu bán hàng",
+        "link": "https://www.etsy.com",
+        "logo": "https://www.etsy.com/favicon.ico"
+    },
+    {
+        "name": "BigCommerce AI",
+        "description": "AI quản lý cửa hàng & marketing",
+        "link": "https://www.bigcommerce.com",
+        "logo": "https://www.bigcommerce.com/favicon.ico"
+    },
+    {
+        "name": "Wix eCommerce AI",
+        "description": "AI hỗ trợ thiết kế & bán hàng online",
+        "link": "https://www.wix.com/ecommerce",
+        "logo": "https://www.wix.com/favicon.ico"
+    },
+    {
+        "name": "Squarespace AI",
+        "description": "AI hỗ trợ thiết kế & bán hàng",
+        "link": "https://www.squarespace.com",
+        "logo": "https://www.squarespace.com/favicon.ico"
+    },
+    {
+        "name": "Shopify Flow",
+        "description": "Tự động hóa cửa hàng & AI",
+        "link": "https://www.shopify.com/flow",
+        "logo": "https://www.shopify.com/favicon.ico"
+    },
+    {
+        "name": "Klaviyo",
+        "description": "AI marketing & email automation",
+        "link": "https://www.klaviyo.com",
+        "logo": "https://www.klaviyo.com/favicon.ico"
+    },
+    {
+        "name": "Omnisend",
+        "description": "AI marketing & gợi ý sản phẩm",
+        "link": "https://www.omnisend.com",
+        "logo": "https://www.omnisend.com/favicon.ico"
+    },
+    {
+        "name": "Yotpo",
+        "description": "AI quản lý review & marketing",
+        "link": "https://www.yotpo.com",
+        "logo": "https://www.yotpo.com/favicon.ico"
+    },
+    {
+        "name": "Privy",
+        "description": "AI marketing & popups bán hàng",
+        "link": "https://www.privy.com",
+        "logo": "https://www.privy.com/favicon.ico"
+    },
+    {
+        "name": "Drip",
+        "description": "AI gợi ý email marketing & automation",
+        "link": "https://www.drip.com",
+        "logo": "https://www.drip.com/favicon.ico"
+    },
+    {
+        "name": "HubSpot eCommerce AI",
+        "description": "AI gợi ý bán hàng & marketing",
+        "link": "https://www.hubspot.com",
+        "logo": "https://www.hubspot.com/favicon.ico"
+    },
+    {
+        "name": "Salesforce Commerce Cloud",
+        "description": "AI tối ưu thương mại điện tử",
+        "link": "https://www.salesforce.com",
+        "logo": "https://www.salesforce.com/favicon.ico"
+    },
+    {
+        "name": "Algolia",
+        "description": "AI tìm kiếm sản phẩm thông minh",
+        "link": "https://www.algolia.com",
+        "logo": "https://www.algolia.com/favicon.ico"
+    },
+    {
+        "name": "Nosto",
+        "description": "AI gợi ý sản phẩm & cá nhân hóa",
+        "link": "https://www.nosto.com",
+        "logo": "https://www.nosto.com/favicon.ico"
+    },
+    {
+        "name": "Dynamic Yield",
+        "description": "AI cá nhân hóa trải nghiệm mua sắm",
+        "link": "https://www.dynamicyield.com",
+        "logo": "https://www.dynamicyield.com/favicon.ico"
+    },
+    {
+        "name": "Refersion",
+        "description": "AI quản lý affiliate & bán hàng",
+        "link": "https://www.refersion.com",
+        "logo": "https://www.refersion.com/favicon.ico"
+    },
+    {
+        "name": "Smile.io",
+        "description": "AI quản lý loyalty & rewards",
+        "link": "https://www.smile.io",
+        "logo": "https://www.smile.io/favicon.ico"
+    },
+    {
+        "name": "ReCharge",
+        "description": "AI quản lý subscription & thanh toán",
+        "link": "https://www.rechargepayments.com",
+        "logo": "https://www.rechargepayments.com/favicon.ico"
+    },
+    {
+        "name": "Bold Commerce",
+        "description": "AI hỗ trợ bán hàng & upsell",
+        "link": "https://www.boldcommerce.com",
+        "logo": "https://www.boldcommerce.com/favicon.ico"
+    },
+    {
+        "name": "Gorgias",
+        "description": "AI chatbot & hỗ trợ khách hàng",
+        "link": "https://www.gorgias.com",
+        "logo": "https://www.gorgias.com/favicon.ico"
+    },
+    {
+        "name": "Tidio",
+        "description": "AI chatbot & live chat bán hàng",
+        "link": "https://www.tidio.com",
+        "logo": "https://www.tidio.com/favicon.ico"
+    },
+    {
+        "name": "Zendesk Chat",
+        "description": "Chatbot & AI chăm sóc khách hàng",
+        "link": "https://www.zendesk.com/chat",
+        "logo": "https://www.zendesk.com/favicon.ico"
+    },
+    {
+        "name": "Freshchat",
+        "description": "AI chat & hỗ trợ khách hàng",
+        "link": "https://www.freshworks.com/freshchat",
+        "logo": "https://www.freshworks.com/favicon.ico"
+    },
+    {
+        "name": "Drift",
+        "description": "AI chatbot bán hàng & marketing",
+        "link": "https://www.drift.com",
+        "logo": "https://www.drift.com/favicon.ico"
+    },
+    {
+        "name": "Intercom",
+        "description": "AI chat & tự động hóa bán hàng",
+        "link": "https://www.intercom.com",
+        "logo": "https://www.intercom.com/favicon.ico"
+    },
+    {
+        "name": "ChatGPT for Shopify",
+        "description": "AI gợi ý sản phẩm & hỗ trợ khách",
+        "link": "https://openai.com",
+        "logo": "https://openai.com/favicon.ico"
+    },
+    {
+        "name": "Jasper AI for E-commerce",
+        "description": "AI viết mô tả sản phẩm",
+        "link": "https://jasper.ai",
+        "logo": "https://jasper.ai/favicon.ico"
+    },
+    {
+        "name": "Copy.ai for Products",
+        "description": "AI viết content bán hàng",
+        "link": "https://copy.ai",
+        "logo": "https://www.copy.ai/favicon.ico"
+    },
+    {
+        "name": "AdCreative.ai",
+        "description": "AI tạo quảng cáo & banner",
+        "link": "https://adcreative.ai",
+        "logo": "https://adcreative.ai/favicon.ico"
+    },
+    {
+        "name": "Pencil",
+        "description": "AI tạo quảng cáo video & banner",
+        "link": "https://www.pencil.xyz",
+        "logo": "https://www.pencil.xyz/favicon.ico"
+    },
+    {
+        "name": "Canva for Business",
+        "description": "AI thiết kế đồ họa bán hàng",
+        "link": "https://www.canva.com",
+        "logo": "https://www.canva.com/favicon.ico"
+    },
+    {
+        "name": "Crello",
+        "description": "AI tạo banner & quảng cáo",
+        "link": "https://crello.com",
+        "logo": "https://crello.com/favicon.ico"
+    },
+    {
+        "name": "Vecteezy Editor",
+        "description": "AI thiết kế & chỉnh sửa hình ảnh",
+        "link": "https://www.vecteezy.com",
+        "logo": "https://www.vecteezy.com/favicon.ico"
+    },
+    {
+        "name": "Remove.bg",
+        "description": "AI xóa background sản phẩm",
+        "link": "https://www.remove.bg",
+        "logo": "https://www.remove.bg/favicon.ico"
+    },
+    {
+        "name": "Cleanup.pictures",
+        "description": "AI xóa vật thể & chỉnh sửa ảnh",
+        "link": "https://cleanup.pictures",
+        "logo": "https://cleanup.pictures/favicon.ico"
+    },
+    {
+        "name": "Topaz Labs",
+        "description": "AI nâng cao hình ảnh sản phẩm",
+        "link": "https://www.topazlabs.com",
+        "logo": "https://www.topazlabs.com/favicon.ico"
+    },
+    {
+        "name": "Fotor AI",
+        "description": "AI tạo & chỉnh sửa hình ảnh",
+        "link": "https://www.fotor.com",
+        "logo": "https://www.fotor.com/favicon.ico"
+    },
+    {
+        "name": "Pixelied",
+        "description": "AI thiết kế banner & social media",
+        "link": "https://www.pixelied.com",
+        "logo": "https://www.pixelied.com/favicon.ico"
+    },
+    {
+        "name": "Crello AI",
+        "description": "AI thiết kế quảng cáo & social post",
+        "link": "https://crello.com",
+        "logo": "https://crello.com/favicon.ico"
+    },
+    {
+        "name": "Promo.com",
+        "description": "AI tạo video quảng cáo",
+        "link": "https://www.promo.com",
+        "logo": "https://www.promo.com/favicon.ico"
+    },
+    {
+        "name": "Animoto",
+        "description": "AI tạo video marketing",
+        "link": "https://www.animoto.com",
+        "logo": "https://www.animoto.com/favicon.ico"
+    },
+    {
+        "name": "Lumen5",
+        "description": "AI biến nội dung thành video",
+        "link": "https://www.lumen5.com",
+        "logo": "https://www.lumen5.com/favicon.ico"
+    },
+    {
+        "name": "Pictory",
+        "description": "AI tạo video & summary",
+        "link": "https://www.pictory.ai",
+        "logo": "https://www.pictory.ai/favicon.ico"
+    },
+    {
+        "name": "Synthesia",
+        "description": "AI tạo video & avatar quảng cáo",
+        "link": "https://www.synthesia.io",
+        "logo": "https://www.synthesia.io/favicon.ico"
+    },
+    {
+        "name": "InVideo",
+        "description": "AI tạo video marketing từ văn bản",
+        "link": "https://invideo.io",
+        "logo": "https://invideo.io/favicon.ico"
+    },
+    {
+        "name": "Veed.io",
+        "description": "AI chỉnh sửa video online",
+        "link": "https://www.veed.io",
+        "logo": "https://www.veed.io/favicon.ico"
+    },
+    {
+        "name": "Kapwing",
+        "description": "AI tạo & chỉnh sửa video",
+        "link": "https://www.kapwing.com",
+        "logo": "https://www.kapwing.com/favicon.ico"
+    }
+]
+            },
+            {
+                category: "Education & Learning",
+                color: "bg-indigo-600 hover:bg-indigo-700",
+                tools: [
+    {
+        "name": "Khan Academy",
+        "description": "Học trực tuyến & AI gợi ý bài học",
+        "link": "https://www.khanacademy.org",
+        "logo": "https://www.khanacademy.org/favicon.ico"
+    },
+    {
+        "name": "Coursera",
+        "description": "Học trực tuyến & AI gợi ý khóa học",
+        "link": "https://www.coursera.org",
+        "logo": "https://www.coursera.org/favicon.ico"
+    },
+    {
+        "name": "edX",
+        "description": "Học trực tuyến & AI gợi ý khóa học",
+        "link": "https://www.edx.org",
+        "logo": "https://www.edx.org/favicon.ico"
+    },
+    {
+        "name": "Udemy",
+        "description": "AI gợi ý khóa học & học tập cá nhân",
+        "link": "https://www.udemy.com",
+        "logo": "https://www.udemy.com/favicon.ico"
+    },
+    {
+        "name": "LinkedIn Learning",
+        "description": "AI gợi ý học tập & phát triển nghề nghiệp",
+        "link": "https://www.linkedin.com/learning",
+        "logo": "https://www.linkedin.com/favicon.ico"
+    },
+    {
+        "name": "Duolingo",
+        "description": "Học ngôn ngữ & AI cá nhân hóa",
+        "link": "https://www.duolingo.com",
+        "logo": "https://www.duolingo.com/favicon.ico"
+    },
+    {
+        "name": "Babbel",
+        "description": "Học ngoại ngữ & AI gợi ý bài học",
+        "link": "https://www.babbel.com",
+        "logo": "https://www.babbel.com/favicon.ico"
+    },
+    {
+        "name": "Memrise",
+        "description": "Học từ vựng & AI hỗ trợ ghi nhớ",
+        "link": "https://www.memrise.com",
+        "logo": "https://www.memrise.com/favicon.ico"
+    },
+    {
+        "name": "Quizlet",
+        "description": "AI tạo flashcards & luyện tập",
+        "link": "https://www.quizlet.com",
+        "logo": "https://www.quizlet.com/favicon.ico"
+    },
+    {
+        "name": "Anki",
+        "description": "Flashcards AI & ghi nhớ dài hạn",
+        "link": "https://apps.ankiweb.net",
+        "logo": "https://apps.ankiweb.net/favicon.ico"
+    },
+    {
+        "name": "Socratic",
+        "description": "Giải bài tập & AI hướng dẫn",
+        "link": "https://socratic.org",
+        "logo": "https://socratic.org/favicon.ico"
+    },
+    {
+        "name": "Photomath",
+        "description": "Giải toán & AI hướng dẫn bước",
+        "link": "https://photomath.com",
+        "logo": "https://photomath.com/favicon.ico"
+    },
+    {
+        "name": "Wolfram Alpha",
+        "description": "AI giải toán & tính toán nâng cao",
+        "link": "https://www.wolframalpha.com",
+        "logo": "https://www.wolframalpha.com/favicon.ico"
+    },
+    {
+        "name": "Brilliant",
+        "description": "AI hướng dẫn toán, khoa học & lập trình",
+        "link": "https://www.brilliant.org",
+        "logo": "https://www.brilliant.org/favicon.ico"
+    },
+    {
+        "name": "Codecademy",
+        "description": "Học lập trình & AI hỗ trợ",
+        "link": "https://www.codecademy.com",
+        "logo": "https://www.codecademy.com/favicon.ico"
+    },
+    {
+        "name": "LeetCode",
+        "description": "Luyện coding & AI gợi ý giải pháp",
+        "link": "https://www.leetcode.com",
+        "logo": "https://www.leetcode.com/favicon.ico"
+    },
+    {
+        "name": "HackerRank",
+        "description": "AI hỗ trợ luyện tập lập trình",
+        "link": "https://www.hackerrank.com",
+        "logo": "https://www.hackerrank.com/favicon.ico"
+    },
+    {
+        "name": "SoloLearn",
+        "description": "Học lập trình & AI hỗ trợ",
+        "link": "https://www.sololearn.com",
+        "logo": "https://www.sololearn.com/favicon.ico"
+    },
+    {
+        "name": "Khan Academy Kids",
+        "description": "Học cho trẻ & AI gợi ý",
+        "link": "https://www.khanacademy.org/kids",
+        "logo": "https://www.khanacademy.org/favicon.ico"
+    },
+    {
+        "name": "Epic!",
+        "description": "Thư viện sách AI & học đọc",
+        "link": "https://www.getepic.com",
+        "logo": "https://www.getepic.com/favicon.ico"
+    },
+    {
+        "name": "Coursera for Kids",
+        "description": "AI gợi ý khóa học cho trẻ",
+        "link": "https://www.coursera.org",
+        "logo": "https://www.coursera.org/favicon.ico"
+    },
+    {
+        "name": "Edmodo",
+        "description": "AI hỗ trợ học & quản lý lớp học",
+        "link": "https://new.edmodo.com",
+        "logo": "https://new.edmodo.com/favicon.ico"
+    },
+    {
+        "name": "Google Classroom",
+        "description": "Quản lý lớp học & AI hỗ trợ",
+        "link": "https://classroom.google.com",
+        "logo": "https://www.google.com/favicon.ico"
+    },
+    {
+        "name": "Microsoft Education",
+        "description": "AI hỗ trợ giảng dạy & học tập",
+        "link": "https://education.microsoft.com",
+        "logo": "https://www.microsoft.com/favicon.ico"
+    },
+    {
+        "name": "Khan Academy AI Tutor",
+        "description": "AI hướng dẫn học sinh cá nhân",
+        "link": "https://www.khanacademy.org",
+        "logo": "https://www.khanacademy.org/favicon.ico"
+    },
+    {
+        "name": "Quizizz",
+        "description": "AI tạo quiz & luyện tập",
+        "link": "https://www.quizizz.com",
+        "logo": "https://www.quizizz.com/favicon.ico"
+    },
+    {
+        "name": "Kahoot!",
+        "description": "AI tạo trò chơi & quiz",
+        "link": "https://www.kahoot.com",
+        "logo": "https://www.kahoot.com/favicon.ico"
+    },
+    {
+        "name": "Classkick",
+        "description": "AI hỗ trợ học & feedback",
+        "link": "https://www.classkick.com",
+        "logo": "https://www.classkick.com/favicon.ico"
+    },
+    {
+        "name": "Seesaw",
+        "description": "AI hỗ trợ học tập & portfolio",
+        "link": "https://www.seesaw.me",
+        "logo": "https://www.seesaw.me/favicon.ico"
+    },
+    {
+        "name": "Nearpod",
+        "description": "AI hỗ trợ bài giảng & tương tác",
+        "link": "https://www.nearpod.com",
+        "logo": "https://www.nearpod.com/favicon.ico"
+    },
+    {
+        "name": "Edpuzzle",
+        "description": "AI tạo bài học tương tác",
+        "link": "https://www.edpuzzle.com",
+        "logo": "https://www.edpuzzle.com/favicon.ico"
+    },
+    {
+        "name": "Brainly",
+        "description": "AI hỗ trợ giải bài tập",
+        "link": "https://www.brainly.com",
+        "logo": "https://www.brainly.com/favicon.ico"
+    },
+    {
+        "name": "Socratic by Google",
+        "description": "AI giải bài tập & hướng dẫn",
+        "link": "https://socratic.org",
+        "logo": "https://socratic.org/favicon.ico"
+    },
+    {
+        "name": "Photomath AI",
+        "description": "AI giải toán & hướng dẫn chi tiết",
+        "link": "https://photomath.com",
+        "logo": "https://photomath.com/favicon.ico"
+    },
+    {
+        "name": "Wolfram Alpha AI",
+        "description": "AI giải toán & khoa học nâng cao",
+        "link": "https://www.wolframalpha.com",
+        "logo": "https://www.wolframalpha.com/favicon.ico"
+    },
+    {
+        "name": "Quizlet Learn",
+        "description": "AI cá nhân hóa flashcards",
+        "link": "https://www.quizlet.com",
+        "logo": "https://www.quizlet.com/favicon.ico"
+    },
+    {
+        "name": "Anki AI",
+        "description": "AI gợi ý flashcards & review",
+        "link": "https://apps.ankiweb.net",
+        "logo": "https://apps.ankiweb.net/favicon.ico"
+    },
+    {
+        "name": "Grammarly",
+        "description": "AI sửa lỗi & nâng cao kỹ năng viết",
+        "link": "https://www.grammarly.com",
+        "logo": "https://www.grammarly.com/favicon.ico"
+    },
+    {
+        "name": "ProWritingAid",
+        "description": "AI kiểm tra & nâng cao văn bản",
+        "link": "https://www.prowritingaid.com",
+        "logo": "https://www.prowritingaid.com/favicon.ico"
+    },
+    {
+        "name": "Hemingway Editor",
+        "description": "AI tối ưu văn bản & readability",
+        "link": "https://www.hemingwayapp.com",
+        "logo": "https://www.hemingwayapp.com/favicon.ico"
+    },
+    {
+        "name": "LingQ",
+        "description": "Học ngôn ngữ & AI gợi ý bài học",
+        "link": "https://www.lingq.com",
+        "logo": "https://www.lingq.com/favicon.ico"
+    },
+    {
+        "name": "FluentU",
+        "description": "Học ngôn ngữ qua video & AI",
+        "link": "https://www.fluentu.com",
+        "logo": "https://www.fluentu.com/favicon.ico"
+    },
+    {
+        "name": "Rosetta Stone",
+        "description": "Học ngôn ngữ & AI cá nhân hóa",
+        "link": "https://www.rosettastone.com",
+        "logo": "https://www.rosettastone.com/favicon.ico"
+    },
+    {
+        "name": "Mimo",
+        "description": "Học lập trình & AI gợi ý bài tập",
+        "link": "https://www.getmimo.com",
+        "logo": "https://www.getmimo.com/favicon.ico"
+    },
+    {
+        "name": "SoloLearn AI",
+        "description": "AI hỗ trợ học lập trình",
+        "link": "https://www.sololearn.com",
+        "logo": "https://www.sololearn.com/favicon.ico"
+    },
+    {
+        "name": "DataCamp",
+        "description": "Học data & AI hướng dẫn",
+        "link": "https://www.datacamp.com",
+        "logo": "https://www.datacamp.com/favicon.ico"
+    },
+    {
+        "name": "Udacity",
+        "description": "Học công nghệ & AI gợi ý khóa học",
+        "link": "https://www.udacity.com",
+        "logo": "https://www.udacity.com/favicon.ico"
+    },
+    {
+        "name": "FutureLearn",
+        "description": "AI gợi ý khóa học & học tập",
+        "link": "https://www.futurelearn.com",
+        "logo": "https://www.futurelearn.com/favicon.ico"
+    },
+    {
+        "name": "OpenLearning",
+        "description": "AI hỗ trợ học & giảng dạy",
+        "link": "https://www.openlearning.com",
+        "logo": "https://www.openlearning.com/favicon.ico"
+    },
+    {
+        "name": "LearnWorlds",
+        "description": "AI hỗ trợ tạo khóa học trực tuyến",
+        "link": "https://www.learnworlds.com",
+        "logo": "https://www.learnworlds.com/favicon.ico"
+    }
+]
+            },
+            
+        ];
+
+        function flattenTools() {
+            return aiTools.flatMap(category => 
+                category.tools.map(tool => ({ ...tool, category: category.category, color: category.color }))
+            );
+        }
+
+        function renderCategories(tools, page) {
+            const categoriesDiv = document.getElementById('categories');
+            categoriesDiv.innerHTML = '';
+            
+            const start = (page - 1) * toolsPerPage;
+            const end = start + toolsPerPage;
+            const pageTools = tools.slice(start, end);
+
+            const groupedTools = pageTools.reduce((acc, tool) => {
+                if (!acc[tool.category]) {
+                    acc[tool.category] = { tools: [], color: tool.color };
+                }
+                acc[tool.category].tools.push(tool);
+                return acc;
+            }, {});
+
+            Object.keys(groupedTools).forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'bg-white rounded-xl shadow-lg overflow-hidden';
+                categoryDiv.innerHTML = `
+                    <button class="w-full text-left p-5 ${groupedTools[category].color} text-white font-bold text-xl rounded-t-xl focus:outline-none transition-colors">
+                        ${category} (${groupedTools[category].tools.length} tools)
+                    </button>
+                    <div id="category-${category.replace(/\s+/g, '-')}" class="category-content p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${groupedTools[category].tools.map(tool => `
+                            <div class="tool-card bg-gray-50 rounded-lg p-4 flex flex-col items-center text-center shadow-md hover:shadow-xl">
+                                <img src="${tool.logo || 'https://placehold.co/100x100?text=AI+Tool'}" alt="${tool.name} logo" class="w-20 h-20 mb-3 rounded-full object-cover border-2 border-${tool.color.split('-')[1]}-300">
+                                <h3 class="text-lg font-semibold text-${tool.color.split('-')[1]}-800 mb-2">${tool.name}</h3>
+                                <p class="text-gray-600 mb-3">${tool.description}</p>
+                                <a href="${tool.link}" target="_blank" class="bg-${tool.color.split('-')[1]}-500 text-white px-4 py-2 rounded-full hover:bg-${tool.color.split('-')[1]}-600 transition-colors">Visit Tool</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                categoriesDiv.appendChild(categoryDiv);
+            });
+        }
+
+        function renderPagination(totalTools) {
+            const paginationDiv = document.getElementById('pagination');
+            const totalPages = Math.ceil(totalTools / toolsPerPage);
+            paginationDiv.innerHTML = '';
+
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.className = `pagination-button px-4 py-2 rounded-full text-white font-semibold ${i === currentPage ? 'bg-indigo-600' : 'bg-indigo-400 hover:bg-indigo-500'}`;
+                button.textContent = i;
+                button.onclick = () => {
+                    currentPage = i;
+                    renderCategories(filteredTools.length ? filteredTools : flattenTools(), currentPage);
+                    renderPagination(filteredTools.length ? filteredTools.length : flattenTools().length);
+                };
+                paginationDiv.appendChild(button);
+            }
+        }
+
+        function toggleCategory(categoryId) {
+            const content = document.getElementById(`category-${categoryId}`);
+            content.classList.toggle('active');
+            if (content.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = null;
+            }
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                filteredTools = flattenTools().filter(tool => 
+                    tool.name.toLowerCase().includes(query) || 
+                    tool.description.toLowerCase().includes(query)
+                );
+                currentPage = 1;
+                renderCategories(filteredTools.length ? filteredTools : flattenTools(), currentPage);
+                renderPagination(filteredTools.length ? filteredTools.length : flattenTools().length);
+            });
+        }
+
+        // Initial render
+        renderCategories(flattenTools(), currentPage);
+        renderPagination(flattenTools().length);
+        setupSearch();
+    </script>
+</body>
+</html>
